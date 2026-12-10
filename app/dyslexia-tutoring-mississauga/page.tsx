@@ -97,9 +97,7 @@ export default function DyslexiaTutoringMississaugaPage() {
               </Button>
               <Button asChild variant="outline" size="lg" className="h-14 rounded-xl px-8 text-base border-primary text-primary hover:bg-primary/5">
                 <a
-                  href="https://calendly.com/readingresolved/free-consultation-understanding-your-child-s-needs"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/book"
                 >
                   Book My Free Consultation
                 </a>
