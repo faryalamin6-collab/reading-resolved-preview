@@ -4,10 +4,18 @@ import { HomeSigns } from "@/components/home-signs"
 import { HomeServices } from "@/components/home-services"
 import { HomeReviews } from "@/components/home-reviews"
 import { HomeFounder } from "@/components/home-founder"
+import { HomeApproach } from "@/components/home-approach"
+import { HomeTeam } from "@/components/home-team"
 import { HomeSteps } from "@/components/home-steps"
 import { HomePricing } from "@/components/home-pricing"
 import { HomeClosing } from "@/components/home-closing"
 import { StickyCTA } from "@/components/sticky-cta"
+
+export const metadata = {
+  title: "Reading Resolved | Expert Literacy Intervention in Mississauga and Online",
+  description:
+    "Expert literacy intervention for children with dyslexia and learning differences. Individualized support in reading, spelling, writing and math, online and in person in Mississauga.",
+}
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
@@ -46,8 +54,10 @@ export default function Home() {
         <HomeHero />
         <HomeSigns />
         <HomeServices />
-        <HomeReviews />
+        <HomeApproach />
         <HomeFounder />
+        <HomeTeam />
+        <HomeReviews />
         <HomeSteps />
         <HomePricing />
         <HomeClosing />
