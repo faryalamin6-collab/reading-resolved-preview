@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Instagram, Facebook, Linkedin, Mail, MapPin, Phone } from "lucide-react"
+import { Mail, MapPin, Phone } from "lucide-react"
 
 export function Footer() {
   return (
@@ -17,7 +17,7 @@ export function Footer() {
               />
             </Link>
             <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Specialized 1-on-1 dyslexia tutoring that transforms struggling readers into confident learners. Serving families for over 25 years.
+              Expert literacy intervention for children and teens with dyslexia and learning differences. Serving families for over 25 years.
             </p>
             <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
               <MapPin className="h-3.5 w-3.5 text-primary" />
@@ -28,33 +28,7 @@ export function Footer() {
               (647) 632-5801
             </a>
             <div className="mt-4 flex items-center gap-2">
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
+              {/* Instagram, Facebook and LinkedIn icons hidden until the real profile links are added */}
               <a
                 href="mailto:readingresolved@gmail.com"
                 className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary"

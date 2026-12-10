@@ -12,6 +12,3 @@ export const montserrat = Montserrat({
   display: "swap",
   variable: "--font-rr-body",
 })
-
-export const CALENDLY_URL =
-  "https://calendly.com/readingresolved/free-consultation-understanding-your-child-s-needs"

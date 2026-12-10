@@ -51,7 +51,7 @@ export function StorySection() {
 
           <div className="mt-12 flex justify-center">
             <Button asChild size="lg" className="text-base shadow-lg shadow-primary/20">
-              <a href="https://calendly.com/readingresolved/free-consultation-understanding-your-child-s-needs" target="_blank" rel="noopener noreferrer">Book My Free Consultation</a>
+              <a href="/book">Book My Free Consultation</a>
             </Button>
           </div>
 

@@ -27,7 +27,7 @@ export function AboutCTA() {
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button size="lg" asChild className="text-base shadow-lg shadow-primary/20">
-            <a href="https://calendly.com/readingresolved/free-consultation-understanding-your-child-s-needs" target="_blank" rel="noopener noreferrer">
+            <a href="/book">
               Book My Free Consultation
               <ArrowRight className="ml-2 h-4 w-4" />
             </a>

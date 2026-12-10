@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { CALENDLY_URL } from "./home-fonts"
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -31,9 +30,7 @@ export function Heading({
 export function BookButton({ className = "" }: { className?: string }) {
   return (
     <a
-      href={CALENDLY_URL}
-      target="_blank"
-      rel="noopener noreferrer"
+      href="/book"
       className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#00A7B7] px-7 py-4 text-base font-bold text-white shadow-lg shadow-[#00A7B7]/25 transition hover:bg-[#008f9d] ${className}`}
     >
       Book My Free Consultation

@@ -4,18 +4,18 @@ import { BookButton, Eyebrow, Heading } from "./home-ui"
 const steps = [
   {
     icon: Ear,
-    title: "We listen",
-    text: "Tell us about your child, what they find hard and what you’ve already tried.",
+    title: "Tell us about your child",
+    text: "Share your concerns and what you’ve already tried.",
   },
   {
     icon: Search,
-    title: "We find the gaps",
-    text: "With 25 years of experience, we spot why reading hasn’t clicked yet.",
+    title: "Explore the options",
+    text: "Talk through which support may suit your child.",
   },
   {
     icon: Map,
-    title: "We map the way forward",
-    text: "You leave the call with clear next steps for your child.",
+    title: "Plan the next step",
+    text: "Leave knowing exactly how to get started.",
   },
 ]
 
@@ -27,7 +27,7 @@ export function HomeSteps() {
           <Eyebrow>Getting started</Eyebrow>
           <Heading className="mt-3 text-5xl md:text-6xl">Your free consultation</Heading>
           <p className="mt-4 text-lg leading-relaxed text-[#4a5a5e]">
-            Clarity, not pressure. Three simple steps.
+            A free 15 minute call. Clarity, not pressure.
           </p>
         </div>
         <ol className="mt-14 grid gap-6 md:grid-cols-3">
@@ -44,7 +44,12 @@ export function HomeSteps() {
             </li>
           ))}
         </ol>
-        <div className="mt-12 text-center">
+        <p className="mx-auto mt-12 max-w-2xl text-center text-lg leading-relaxed text-[#14262b]">
+          Many parents say this conversation alone lifts a huge weight off
+          their shoulders. Even if we don&apos;t end up working together,
+          you&apos;ll leave with clarity.
+        </p>
+        <div className="mt-8 text-center">
           <BookButton />
         </div>
       </div>

@@ -109,7 +109,7 @@ export function PricingSection() {
                   asChild
                   className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
                 >
-                  <a href="https://calendly.com/readingresolved/free-consultation-understanding-your-child-s-needs" target="_blank" rel="noopener noreferrer">
+                  <a href="/book">
                     Book My Free Consultation
                   </a>
                 </Button>

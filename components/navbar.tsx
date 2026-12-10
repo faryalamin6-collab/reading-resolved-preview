@@ -3,7 +3,7 @@
 import { useState, useEffect, memo } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X, Instagram, Facebook, Linkedin, Mail } from "lucide-react"
+import { Menu, X, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const navLinks = [
@@ -34,15 +34,7 @@ const Logo = memo(function Logo() {
 const SocialLinks = memo(function SocialLinks({ className, iconSize = "h-4 w-4" }: { className?: string; iconSize?: string }) {
   return (
     <div className={className}>
-      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary" aria-label="Instagram">
-        <Instagram className={iconSize} />
-      </a>
-      <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary" aria-label="Facebook">
-        <Facebook className={iconSize} />
-      </a>
-      <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary" aria-label="LinkedIn">
-        <Linkedin className={iconSize} />
-      </a>
+      {/* Instagram, Facebook and LinkedIn icons hidden until the real profile links are added */}
       <a href="mailto:readingresolved@gmail.com" className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-primary" aria-label="Email">
         <Mail className={iconSize} />
       </a>

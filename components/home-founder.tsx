@@ -1,7 +1,13 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, Award } from "lucide-react"
 import { Eyebrow, Heading } from "./home-ui"
+
+const credentials = [
+  "Orton Gillingham Certified",
+  "Structured Word Inquiry Coach",
+  "NLP Life Coach",
+]
 
 export function HomeFounder() {
   return (
@@ -18,24 +24,42 @@ export function HomeFounder() {
         </div>
         <div className="flex flex-col gap-5">
           <Eyebrow>Meet our founder</Eyebrow>
-          <Heading className="text-5xl md:text-6xl">Hi, I&rsquo;m Sakina</Heading>
+          <div>
+            <Heading className="text-5xl md:text-6xl">Sakina Khan</Heading>
+            <p className="mt-1 text-base font-semibold text-[#007f8b]">
+              Founder and literacy specialist
+            </p>
+          </div>
           <p className="text-lg leading-relaxed text-[#4a5a5e]">
-            For 25 years, I have sat across from families just like yours. Parents who were
-            exhausted, confused and worried about their child&rsquo;s future.
+            In more than 25 years in education, Sakina has seen that what holds a
+            child back is not always ability, effort or potential. Sometimes no
+            one has yet understood what stands in their way.
           </p>
           <p className="text-lg leading-relaxed text-[#4a5a5e]">
-            I started Reading Resolved because too many bright children were losing their
-            confidence in a system that was never designed for how they learn.
+            Her path runs through Montessori education, educational leadership
+            and specialist literacy intervention. The Orton Gillingham Approach
+            is at the heart of her work, enriched by Structured Word Inquiry.
           </p>
-          <p className="text-lg font-semibold leading-relaxed text-[#14262b]">
-            You&rsquo;ve found the right place. Let&rsquo;s help your child discover what
-            they&rsquo;re capable of, together.
-          </p>
+          <blockquote className="border-l-4 border-[#00A7B7] pl-5 text-lg font-medium italic leading-relaxed text-[#14262b]">
+            &ldquo;Learning to read can change a child&rsquo;s academic journey.
+            But learning to believe in themselves can change so much more.&rdquo;
+          </blockquote>
+          <ul className="flex flex-wrap gap-2">
+            {credentials.map((c) => (
+              <li
+                key={c}
+                className="inline-flex items-center gap-2 rounded-full bg-[#00A7B7]/10 px-4 py-2 text-sm font-semibold text-[#007f8b]"
+              >
+                <Award className="h-4 w-4" />
+                {c}
+              </li>
+            ))}
+          </ul>
           <Link
             href="/about"
             className="inline-flex w-fit items-center gap-2 text-base font-bold text-[#007f8b] hover:underline"
           >
-            Meet the whole team
+            Read Sakina&rsquo;s story
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

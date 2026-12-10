@@ -4,28 +4,16 @@ import { Eyebrow, Heading } from "./home-ui"
 
 const reviews = [
   {
-    quote: "For the first time, I could understand what she had written.",
-    author: "Susan White, parent",
+    quote: "She had written her own party agenda and for the first time, I could understand what she had written.",
+    author: "Susan W.",
   },
   {
-    quote: "Today, she’s reading novels on her own and takes pride in her progress.",
-    author: "Catriona Salman, parent",
+    quote: "Today, she’s reading novels on her own and takes pride in her progress…",
+    author: "Catriona S.",
   },
   {
-    quote: "Sakina didn’t just teach him; she helped him rebuild his confidence and abilities.",
-    author: "Arshia Khalid, parent",
-  },
-  {
-    quote: "Our daughter is almost finished reading (voluntarily) her first chapter book with over 100 pages!",
-    author: "Judith Versloot, PhD, parent",
-  },
-  {
-    quote: "He made great progress with Sakina and she was always patient and made the lessons fun.",
-    author: "Lena McKendry, parent",
-  },
-  {
-    quote: "The attention paid to my daughter makes her feel cared for and has helped to build her confidence.",
-    author: "Ms. Amuna, parent",
+    quote: "…our daughter is almost finished reading (voluntarily) her first chapter book with over 100 pages!",
+    author: "Judith V.",
   },
 ]
 
@@ -37,7 +25,7 @@ export function HomeReviews() {
           <Eyebrow>Family stories</Eyebrow>
           <Heading className="mt-3 text-5xl md:text-6xl">In their own words</Heading>
         </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
           {reviews.map((r) => (
             <figure
               key={r.author}
@@ -53,7 +41,7 @@ export function HomeReviews() {
                   {"“"}{r.quote}{"”"}
                 </blockquote>
               </div>
-              <figcaption className="text-sm font-semibold text-[#007f8b]">{r.author}</figcaption>
+              <figcaption className="text-base font-semibold text-[#007f8b]">{r.author}</figcaption>
             </figure>
           ))}
         </div>

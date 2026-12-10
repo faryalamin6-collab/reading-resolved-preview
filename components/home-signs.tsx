@@ -1,12 +1,12 @@
 import { Check } from "lucide-react"
-import { Eyebrow, Heading } from "./home-ui"
+import { Heading } from "./home-ui"
 
 const signs = [
+  "Guesses at unfamiliar words",
   "Reading feels slow, tiring or frustrating",
   "Spelling words just won't stick",
   "Avoids reading out loud or homework",
   "Has tried tutoring, but nothing has clicked",
-  "Is starting to lose confidence at school",
   "Math facts and word problems cause worry",
 ]
 
@@ -15,11 +15,9 @@ export function HomeSigns() {
     <section className="bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-5xl px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <Eyebrow>Is this your child?</Eyebrow>
-          <Heading className="mt-3 text-5xl md:text-6xl">Does this sound familiar?</Heading>
-          <p className="mt-4 text-lg leading-relaxed text-[#4a5a5e]">
-            You are not alone, and your child is not behind for lack of trying.
-          </p>
+          <Heading className="text-5xl md:text-6xl">
+            What are you noticing in your child&apos;s learning?
+          </Heading>
         </div>
         <ul className="mt-12 grid gap-4 sm:grid-cols-2">
           {signs.map((s) => (

@@ -16,7 +16,7 @@ export function HomeClosing() {
             <BookButton />
             <MessageButton className="bg-white" />
           </div>
-          <div className="mt-8 flex flex-col items-center justify-center gap-4 text-sm font-medium text-[#4a5a5e] sm:flex-row sm:gap-8">
+          <div className="mt-8 flex flex-col items-center justify-center gap-4 text-base font-medium text-[#4a5a5e] sm:flex-row sm:gap-8">
             <a href="tel:6476325801" className="flex items-center gap-2 hover:text-[#14262b]">
               <Phone className="h-4 w-4 text-[#00A7B7]" />
               Call or text (647) 632 5801

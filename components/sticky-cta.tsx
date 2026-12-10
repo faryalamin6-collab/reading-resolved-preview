@@ -46,17 +46,15 @@ export function StickyCTA() {
             </p>
           </div>
           <div className="flex flex-1 items-center justify-center gap-2 sm:flex-none sm:justify-end sm:gap-3">
-            <Button asChild size="sm" className="shadow-lg shadow-primary/20">
+            <Button asChild size="sm" className="flex-1 shadow-lg shadow-primary/20 sm:flex-none">
               <a
-                href="https://calendly.com/readingresolved/free-consultation-understanding-your-child-s-needs"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/book"
               >
                 Book My Free Consultation
                 <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
               </a>
             </Button>
-            <Button asChild size="sm" variant="outline" className="border-primary text-primary hover:bg-primary/5">
+            <Button asChild size="sm" variant="outline" className="hidden border-primary text-primary hover:bg-primary/5 sm:inline-flex">
               <Link href="/contact">
                 Send Us a Message
               </Link>

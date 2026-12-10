@@ -5,8 +5,8 @@ import { Eyebrow, Heading } from "./home-ui"
 
 const services = [
   {
-    title: "Dyslexia and Literacy",
-    text: "One on one reading and spelling support using Orton Gillingham and Structured Word Inquiry.",
+    title: "Literacy and Dyslexia Intervention",
+    text: "One on one reading, spelling and writing support using Orton Gillingham and Structured Word Inquiry.",
     image: "/images/program-dyslexia.jpg",
     href: "/programs#dyslexia",
   },
@@ -71,8 +71,8 @@ export function HomeServices() {
               </div>
               <div className="flex flex-col gap-3 p-6">
                 <Heading as="h3" className="text-3xl">{s.title}</Heading>
-                <p className="text-sm leading-relaxed text-[#4a5a5e]">{s.text}</p>
-                <span className="mt-1 inline-flex items-center gap-1 text-sm font-bold text-[#007f8b]">
+                <p className="text-base leading-relaxed text-[#4a5a5e]">{s.text}</p>
+                <span className="mt-1 inline-flex items-center gap-1 text-base font-bold text-[#007f8b]">
                   Learn more
                   <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                 </span>
