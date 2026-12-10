@@ -70,9 +70,7 @@ export default function FaqPage() {
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button asChild size="lg" className="h-14 rounded-xl px-8 text-base shadow-lg shadow-primary/20">
                 <a
-                  href="https://calendly.com/readingresolved/free-consultation-understanding-your-child-s-needs"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/book"
                 >
                   Book My Free Consultation
                   <ArrowRight className="ml-2 h-4 w-4" />
