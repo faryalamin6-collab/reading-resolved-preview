@@ -1,0 +1,60 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { Phone } from "lucide-react"
+import { bebas, montserrat } from "@/components/home-fonts"
+import { Eyebrow, Heading } from "@/components/home-ui"
+import { BookCalendly } from "@/components/book-calendly"
+
+export const metadata: Metadata = {
+  title: "Book Your Free Consultation | Reading Resolved",
+  description:
+    "Book a free 15 minute call with a reading specialist, online or in person in Mississauga, to talk about your child's needs and the right next step.",
+}
+
+export default function BookPage() {
+  return (
+    <main
+      className={`${bebas.variable} ${montserrat.variable} bg-white font-[family-name:var(--font-rr-body)] text-[#14262b]`}
+    >
+      <section className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-6 pb-6 pt-12 text-center lg:pt-16">
+        <Eyebrow>Free consultation</Eyebrow>
+        <Heading as="h1" className="text-5xl md:text-6xl lg:text-7xl">
+          Book your free consultation
+        </Heading>
+        <p className="max-w-2xl text-lg leading-relaxed text-[#4a5a5e]">
+          A free 15 minute call with a reading specialist, online or in person
+          in Mississauga. We&apos;ll talk about your child&apos;s needs and the
+          right next step for them.
+        </p>
+        <p className="text-sm font-semibold text-[#007f8b]">
+          No obligation. Your confirmation email arrives straight away.
+        </p>
+      </section>
+
+      <section className="mx-auto w-full max-w-5xl sm:px-6">
+        <BookCalendly />
+      </section>
+
+      <section className="mx-auto max-w-3xl px-6 pb-20 pt-8 text-center">
+        <p className="text-base leading-relaxed text-[#4a5a5e]">
+          Would you rather talk first? Call or text{" "}
+          <a
+            href="tel:6476325801"
+            className="inline-flex items-center gap-1 font-semibold text-[#007f8b] underline underline-offset-4"
+          >
+            <Phone className="h-4 w-4" />
+            (647) 632 5801
+          </a>{" "}
+          or{" "}
+          <Link
+            href="/contact"
+            className="font-semibold text-[#007f8b] underline underline-offset-4"
+          >
+            send us a message
+          </Link>
+          .
+        </p>
+      </section>
+    </main>
+  )
+}
