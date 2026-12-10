@@ -290,9 +290,7 @@ export default function ContactPage() {
                   className="w-full"
                 >
                   <a
-                    href="https://calendly.com/readingresolved/free-consultation-understanding-your-child-s-needs"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/book"
                   >
                     Book My Free Consultation
                     <ArrowRight className="ml-2 h-4 w-4" />
@@ -356,9 +354,7 @@ export default function ContactPage() {
                 className="h-14 rounded-xl px-8 text-base shadow-lg shadow-primary/20"
               >
                 <a
-                  href="https://calendly.com/readingresolved/free-consultation-understanding-your-child-s-needs"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/book"
                 >
                   Book My Free Consultation
                   <ArrowRight className="ml-2 h-4 w-4" />
