@@ -279,9 +279,7 @@ export default function RegisterPage() {
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Button asChild size="lg">
               <a
-                href="https://calendly.com/readingresolved/free-consultation-understanding-your-child-s-needs"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/book"
               >
                 Book My Free Consultation
                 <ArrowRight className="ml-2 h-4 w-4" />
