@@ -26,11 +26,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: 'Reading Resolved | Specialized Dyslexia Tutoring',
   description:
-    'Specialized 1-on-1 dyslexia tutoring that transforms struggling readers into confident learners. 25+ years of proven results helping children with learning differences.',
+    'Specialist one on one literacy intervention for children who find reading, spelling or math hard. Online or in person in Mississauga, with more than 25 years of experience.',
   openGraph: {
     title: 'Reading Resolved | Specialized Dyslexia Tutoring',
     description:
-      'Specialized 1-on-1 dyslexia tutoring that transforms struggling readers into confident learners. 25+ years of proven results.',
+      'Specialist one on one literacy intervention for children who find reading hard. Online or in person in Mississauga, with more than 25 years of experience.',
     type: 'website',
   },
 }
