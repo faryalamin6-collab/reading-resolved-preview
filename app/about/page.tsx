@@ -1,15 +1,32 @@
-import { AboutHero } from '@/components/about-hero'
-import { StorySection } from '@/components/story-section'
-import { TeamSection } from '@/components/team-section'
-import { AboutCTA } from '@/components/about-cta'
+import { bebas, montserrat } from "@/components/home-fonts"
+import { AboutIntro } from "@/components/about-intro"
+import { AboutStory } from "@/components/about-story"
+import { AboutValues } from "@/components/about-values"
+import { AboutFounder } from "@/components/about-founder"
+import { AboutTeam } from "@/components/about-team"
+import { HomeClosing } from "@/components/home-closing"
+import { StickyCTA } from "@/components/sticky-cta"
+
+export const metadata = {
+  title: "About Reading Resolved | Sakina Khan and Our Specialists",
+  description:
+    "Meet Sakina Khan and the Reading Resolved team: experienced specialists in literacy intervention, academic coaching and emotional coaching for children in Mississauga and online.",
+}
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen">
-      <AboutHero />
-      <StorySection />
-      <TeamSection />
-      <AboutCTA />
-    </main>
+    <>
+      <main
+        className={`${bebas.variable} ${montserrat.variable} bg-white font-[family-name:var(--font-rr-body)] text-[#14262b]`}
+      >
+        <AboutIntro />
+        <AboutStory />
+        <AboutValues />
+        <AboutFounder />
+        <AboutTeam />
+        <HomeClosing />
+      </main>
+      <StickyCTA />
+    </>
   )
 }
