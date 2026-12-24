@@ -25,7 +25,7 @@ export function Footer() {
             </div>
             <a href="tel:6476325801" className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
               <Phone className="h-3.5 w-3.5 text-primary" />
-              (647) 632-5801
+              (647) 632 5801
             </a>
             <div className="mt-4 flex items-center gap-2">
               {/* Instagram, Facebook and LinkedIn icons hidden until the real profile links are added */}
@@ -112,7 +112,7 @@ export function Footer() {
                 href="/programs#coaching"
                 className="text-sm text-muted-foreground transition-colors hover:text-primary"
               >
-                Life Coaching
+                Emotional Coaching
               </Link>
             </div>
           </div>

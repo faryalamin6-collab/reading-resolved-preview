@@ -3,11 +3,13 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Eyebrow, Heading } from "./home-ui"
 
-const team = [
-  { name: "Shireen Saamir", title: "Director of Structured Learning", image: "/images/team-shireen.jpg" },
-  { name: "Samira Raza-Qureshi", title: "Head of Educational Consulting", image: "/images/team-samira.jpg" },
+// Photo spots: initials show until real team photos arrive. The earlier
+// team images look AI made, so they are not used.
+const team: { name: string; title: string; initials: string; image?: string }[] = [
+  { name: "Shireen Saamir", title: "Director of Structured Learning", initials: "SS" },
+  { name: "Samira Raza-Qureshi", title: "Head of Educational Consulting", initials: "SR" },
   { name: "Tracey Bowes", title: "Lead Structured Literacy Specialist", initials: "TB" },
-  { name: "Vangjelika", title: "Academic Coach", image: "/images/team-vangjelika.jpg" },
+  { name: "Vangjelika", title: "Academic Coach", initials: "V" },
 ]
 
 export function HomeTeam() {

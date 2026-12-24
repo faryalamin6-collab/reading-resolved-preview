@@ -4,19 +4,19 @@ import { useState } from "react"
 import { Plus, Minus } from "lucide-react"
 import type { Faq } from "@/lib/faq-data"
 
-export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
+export function FaqAccordion({ faqs, idPrefix = "faq" }: { faqs: Faq[]; idPrefix?: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   return (
     <div className="flex flex-col gap-3">
       {faqs.map((faq, index) => {
         const isOpen = openIndex === index
-        const panelId = `faq-panel-${index}`
-        const buttonId = `faq-button-${index}`
+        const panelId = `${idPrefix}-panel-${index}`
+        const buttonId = `${idPrefix}-button-${index}`
         return (
           <div
             key={faq.question}
-            className="overflow-hidden rounded-xl border border-border bg-card"
+            className="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-[#14262b]/[0.06]"
           >
             <h3>
               <button
@@ -25,18 +25,18 @@ export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors hover:bg-accent/40 sm:px-6"
+                className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-[#00A7B7]/[0.04] sm:px-7"
               >
                 <span
-                  className={`font-serif text-lg leading-snug transition-colors sm:text-xl ${
-                    isOpen ? "text-primary" : "text-foreground"
+                  className={`text-base font-bold leading-snug transition-colors sm:text-lg ${
+                    isOpen ? "text-[#007f8b]" : "text-[#14262b]"
                   }`}
                 >
                   {faq.question}
                 </span>
                 <span
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors ${
-                    isOpen ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary"
+                    isOpen ? "bg-[#00A7B7] text-white" : "bg-[#00A7B7]/10 text-[#00A7B7]"
                   }`}
                   aria-hidden="true"
                 >
@@ -49,9 +49,9 @@ export function FaqAccordion({ faqs }: { faqs: Faq[] }) {
               role="region"
               aria-labelledby={buttonId}
               hidden={!isOpen}
-              className="px-5 pb-6 sm:px-6"
+              className="px-6 pb-6 sm:px-7"
             >
-              <p className="text-base leading-relaxed text-muted-foreground">
+              <p className="text-base leading-relaxed text-[#4a5a5e]">
                 {faq.answer}
               </p>
             </div>
