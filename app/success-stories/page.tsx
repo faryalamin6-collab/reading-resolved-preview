@@ -66,7 +66,7 @@ export default function SuccessStoriesPage() {
         <TrustStrip />
 
         {/* Journeys */}
-        <section className="bg-white py-20 lg:py-24">
+        <section className="bg-white pb-20 pt-10 lg:pb-24 lg:pt-14">
           <div className="mx-auto max-w-6xl px-6">
             <div className="mx-auto max-w-2xl text-center">
               <Eyebrow>Progress over time</Eyebrow>
