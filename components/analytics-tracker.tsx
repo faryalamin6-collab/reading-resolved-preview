@@ -1,58 +1,64 @@
 "use client"
 
 import { useEffect } from "react"
-
-declare global {
-  interface Window {
-    dataLayer?: Record<string, unknown>[]
-    gtag?: (...args: unknown[]) => void
-  }
-}
+import {
+  CONVERSION_BOOKING_CLICK,
+  PHONE_TAP_LABEL,
+  adsConversion,
+  metaEvent,
+  pushEvent,
+} from "@/lib/tracking"
 
 /**
  * Site-wide analytics tracker.
  *
- * Uses a single delegated click listener on the document so that every
- * "Book My Free Consultation" button (which links to Calendly) and every
- * phone number link pushes the correct event to the GTM dataLayer, no
- * matter where it lives in the component tree.
+ * One delegated click listener on the document, so every "Book My Free
+ * Consultation" button (now linking to the /book page, or to Calendly
+ * directly) and every phone number link is tracked wherever it sits.
  *
  * dataLayer events (wired up to conversions inside GTM container GTM-MFK3C7XM):
- *  - consultation_booking_click  (any Calendly booking link click)
- *  - phone_click                 (any tel:6476325801 link click)
+ *  - consultation_booking_click  (any link to /book or to Calendly)
+ *  - phone_click                 (any tel: link)
  *
- * The final Calendly conversion (consultation_booking_complete) is fired by
- * Calendly's native GTM integration on the booking confirmation screen.
- * contact_form_submit is pushed directly from the contact form handler.
+ * consultation_booking_complete is pushed from components/book-calendly.tsx
+ * when Calendly confirms a booking. contact_form_submit is pushed from the
+ * contact form handler.
  */
 export function AnalyticsTracker() {
   useEffect(() => {
     function handleClick(e: MouseEvent) {
       const target = e.target as HTMLElement | null
-      if (!target) return
-
-      const anchor = target.closest("a")
+      const anchor = target?.closest("a")
       if (!anchor) return
 
       const href = anchor.getAttribute("href") || ""
-      window.dataLayer = window.dataLayer || []
+      let isBooking = href.includes("calendly.com")
+      if (!isBooking && !href.startsWith("tel:")) {
+        try {
+          const url = new URL(href, window.location.href)
+          isBooking = url.origin === window.location.origin && url.pathname.replace(/\/$/, "") === "/book"
+        } catch {
+          isBooking = false
+        }
+      }
 
-      if (href.includes("calendly.com")) {
-        window.dataLayer.push({
+      if (isBooking) {
+        pushEvent({
           event: "consultation_booking_click",
           link_url: href,
           page_location: window.location.pathname,
         })
         // Google Ads conversion: "RR Booking button click"
-        window.gtag?.("event", "conversion", {
-          send_to: "AW-442653461/bEhLCO74pcEdEJW2idMB",
-        })
+        adsConversion(CONVERSION_BOOKING_CLICK)
       } else if (href.startsWith("tel:")) {
-        window.dataLayer.push({
+        pushEvent({
           event: "phone_click",
           link_url: href,
           page_location: window.location.pathname,
         })
+        metaEvent("Contact")
+        // Google Ads conversion: "Phone tap" (skipped until its label is filled in)
+        adsConversion(PHONE_TAP_LABEL)
       }
     }
 

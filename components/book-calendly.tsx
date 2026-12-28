@@ -2,6 +2,7 @@
 
 import Script from "next/script"
 import { useEffect, useRef, useState } from "react"
+import { BOOKING_COMPLETED_LABEL, adsConversion, metaEvent, pushEvent } from "@/lib/tracking"
 
 const CALENDLY_URL =
   "https://calendly.com/readingresolved/free-consultation-understanding-your-child-s-needs"
@@ -27,6 +28,7 @@ declare global {
 export function BookCalendly() {
   const box = useRef<HTMLDivElement>(null)
   const [height, setHeight] = useState<number | null>(null)
+  const booked = useRef(false)
 
   const start = () => {
     const el = box.current
@@ -47,6 +49,14 @@ export function BookCalendly() {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== "https://calendly.com") return
       const data = e.data as { event?: string; payload?: { height?: string } }
+      // A booking was confirmed inside the calendar: count it once per visit
+      if (data?.event === "calendly.event_scheduled" && !booked.current) {
+        booked.current = true
+        metaEvent("Schedule")
+        pushEvent({ event: "consultation_booking_complete", page_location: window.location.pathname })
+        // Google Ads conversion: "Booking completed" (skipped until its label is filled in)
+        adsConversion(BOOKING_COMPLETED_LABEL)
+      }
       if (data?.event === "calendly.page_height" && data.payload?.height) {
         const h = parseInt(data.payload.height, 10)
         if (h >= 500) setHeight(h)
@@ -58,11 +68,16 @@ export function BookCalendly() {
 
   return (
     <>
-      <div
-        ref={box}
-        className="h-[1150px] w-full min-w-[320px] sm:h-[1050px] lg:h-[760px]"
-        style={height ? { height } : undefined}
-      />
+      <div data-rr-calendar="" className="relative">
+        <p className="absolute inset-x-0 top-16 text-center text-base font-medium text-[#4a5a5e]">
+          Loading the booking calendar
+        </p>
+        <div
+          ref={box}
+          className="relative h-[1150px] w-full min-w-[320px] sm:h-[1050px] lg:h-[760px]"
+          style={height ? { height } : undefined}
+        />
+      </div>
       <Script
         src="https://assets.calendly.com/assets/external/widget.js"
         strategy="afterInteractive"

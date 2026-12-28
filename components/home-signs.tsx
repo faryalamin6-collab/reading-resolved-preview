@@ -12,27 +12,28 @@ const signs = [
 
 export function HomeSigns() {
   return (
-    <section className="bg-white py-20 lg:py-24">
+    <section className="overflow-hidden bg-white py-16 lg:py-24">
       <div className="mx-auto max-w-5xl px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <Heading className="text-5xl md:text-6xl">
+          <Heading tone="teal" className="text-5xl md:text-6xl">
             What are you noticing in your child&apos;s learning?
           </Heading>
         </div>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2">
-          {signs.map((s) => (
+        <ul className="mt-10 grid gap-2 sm:grid-cols-2 sm:gap-3">
+          {signs.map((s, i) => (
             <li
               key={s}
-              className="flex items-start gap-4 rounded-2xl bg-[#00A7B7]/[0.06] p-5"
+              className="rr-reveal relative flex items-center gap-3 overflow-hidden rounded-xl bg-[#00A7B7]/[0.06] px-3 py-2.5"
+              style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties}
             >
-              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#00A7B7] text-white">
-                <Check className="h-4 w-4" />
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#00A7B7] text-white">
+                <Check className="h-3 w-3" strokeWidth={3} />
               </span>
-              <span className="text-base font-medium text-[#14262b]">{s}</span>
+              <span className="text-sm font-medium leading-snug text-[#14262b] sm:text-base">{s}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-10 text-center text-lg font-semibold text-[#14262b]">
+        <p className="mt-8 text-center text-lg font-semibold text-[#14262b]">
           If you nodded along, a free consultation is the best place to start.
         </p>
       </div>

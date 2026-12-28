@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { CalendarCheck, ClipboardList, MessagesSquare } from "lucide-react"
 import { BookButton, Eyebrow, Heading, MessageButton } from "./home-ui"
 
@@ -10,12 +11,18 @@ export function PageHero({
   accent,
   text,
   children,
+  image,
+  imageAlt = "",
+  imagePosition = "center",
 }: {
   eyebrow: string
   title: string
   accent?: string
   text: string
   children?: React.ReactNode
+  image?: string
+  imageAlt?: string
+  imagePosition?: string
 }) {
   return (
     <section className="bg-white">
@@ -42,7 +49,38 @@ export function PageHero({
           </div>
         )}
       </div>
+      {image && <PhotoBand src={image} alt={imageAlt} position={imagePosition} />}
     </section>
+  )
+}
+
+// A wide rounded photo under a page's opening words.
+export function PhotoBand({
+  src,
+  alt,
+  position = "center",
+}: {
+  src: string
+  alt: string
+  position?: string
+}) {
+  return (
+    <div className="mx-auto max-w-6xl px-6 pb-14 lg:pb-20">
+      <div
+        data-from="up"
+        className="rr-reveal overflow-hidden rounded-[2rem] shadow-xl shadow-[#14262b]/10"
+      >
+        <Image
+          src={src}
+          alt={alt}
+          width={1170}
+          height={780}
+          sizes="(min-width: 1200px) 1100px, 100vw"
+          className="aspect-[4/3] w-full object-cover sm:aspect-[2/1]"
+          style={{ objectPosition: position }}
+        />
+      </div>
+    </div>
   )
 }
 
@@ -76,24 +114,24 @@ const steps = [
   {
     icon: CalendarCheck,
     title: "Book a free call",
-    text: "Pick a time that suits you, then tell us about your child and what you have already tried.",
+    text: "Pick a time and tell us about your child and what you have tried.",
   },
   {
     icon: MessagesSquare,
     title: "Talk it through",
-    text: "We explain which support may suit your child and answer your questions about sessions and fees.",
+    text: "We explain which support may suit them and answer your questions.",
   },
   {
     icon: ClipboardList,
     title: "Get a clear plan",
-    text: "If you decide to go ahead, we find out where your child is now and match them with the right specialist.",
+    text: "If you go ahead, we see where your child is now and match them with the right specialist.",
   },
 ]
 
 export function ConsultSteps({ tinted = false }: { tinted?: boolean }) {
   return (
-    <section className={`py-20 lg:py-24 ${tinted ? "bg-[#00A7B7]/[0.06]" : "bg-white"}`}>
-      <div className="mx-auto max-w-6xl px-6">
+    <section className={`py-16 lg:py-20 ${tinted ? "bg-[#00A7B7]/[0.06]" : "bg-white"}`}>
+      <div className="mx-auto max-w-5xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow>Getting started</Eyebrow>
           <Heading className="mt-3 text-5xl md:text-6xl">What happens next</Heading>
@@ -102,26 +140,29 @@ export function ConsultSteps({ tinted = false }: { tinted?: boolean }) {
             diagnosis needed.
           </p>
         </div>
-        <ol className="mt-12 grid gap-6 md:grid-cols-3">
-          {steps.map((s, i) => (
-            <li
-              key={s.title}
-              className={`rounded-3xl p-8 ${tinted ? "bg-white" : "bg-[#00A7B7]/[0.06]"}`}
-            >
-              <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#00A7B7] text-white">
-                  <s.icon className="h-6 w-6" />
-                </span>
-                <span className="font-[family-name:var(--font-rr-heading)] text-5xl text-[#00A7B7]/30">
+        <ol className="mx-auto mt-10 flex max-w-md flex-col md:max-w-none md:flex-row">
+          {steps.map((s, i) => {
+            const last = i === steps.length - 1
+            return (
+              <li key={s.title} className="relative flex gap-4 pb-7 last:pb-0 md:flex-1 md:flex-col md:gap-0 md:pb-0 md:pr-8">
+                {!last && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-[15px] top-9 border-l-2 border-dotted border-[#00A7B7]/50 md:bottom-auto md:left-10 md:right-2 md:top-[15px] md:border-l-0 md:border-t-2"
+                  />
+                )}
+                <span className="relative z-[1] flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#00A7B7] font-[family-name:var(--font-rr-heading)] text-lg leading-none text-white">
                   {i + 1}
                 </span>
-              </div>
-              <Heading as="h3" className="mt-5 text-3xl">
-                {s.title}
-              </Heading>
-              <p className="mt-2 text-base leading-relaxed text-[#4a5a5e]">{s.text}</p>
-            </li>
-          ))}
+                <div className="md:mt-4">
+                  <Heading as="h3" className="text-2xl">
+                    {s.title}
+                  </Heading>
+                  <p className="mt-1 text-base leading-relaxed text-[#4a5a5e]">{s.text}</p>
+                </div>
+              </li>
+            )
+          })}
         </ol>
         <div className="mt-10 text-center">
           <BookButton />

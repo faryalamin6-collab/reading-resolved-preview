@@ -94,13 +94,13 @@ export function Footer() {
                 href="/programs#dyslexia"
                 className="text-sm text-muted-foreground transition-colors hover:text-primary"
               >
-                Dyslexia Intervention
+                Literacy and Dyslexia Intervention
               </Link>
               <Link
                 href="/programs#dyscalculia"
                 className="text-sm text-muted-foreground transition-colors hover:text-primary"
               >
-                Structured Math Support
+                Structured Math
               </Link>
               <Link
                 href="/programs#academic"
@@ -112,7 +112,7 @@ export function Footer() {
                 href="/programs#coaching"
                 className="text-sm text-muted-foreground transition-colors hover:text-primary"
               >
-                Emotional Coaching
+                Life &amp; Emotional Coaching
               </Link>
             </div>
           </div>
@@ -123,7 +123,7 @@ export function Footer() {
             {"© "}{new Date().getFullYear()}{" Reading Resolved. All rights reserved."}
           </p>
           <p className="text-xs text-muted-foreground">
-            Mississauga, Ontario &middot; Online worldwide
+            Based in Mississauga &middot; In person at select locations and online worldwide.
           </p>
         </div>
       </div>

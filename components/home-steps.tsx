@@ -27,12 +27,12 @@ export function HomeSteps() {
           <Eyebrow>Getting started</Eyebrow>
           <Heading className="mt-3 text-5xl md:text-6xl">Your free consultation</Heading>
           <p className="mt-4 text-lg leading-relaxed text-[#4a5a5e]">
-            A free 15 minute call. Clarity, not pressure.
+            A free 30 minute call. Clarity, not pressure.
           </p>
         </div>
         <ol className="mt-14 grid gap-6 md:grid-cols-3">
           {steps.map((s, i) => (
-            <li key={s.title} className="relative rounded-3xl bg-[#00A7B7]/[0.06] p-8">
+            <li key={s.title} className="rr-lift relative rounded-3xl bg-[#00A7B7]/[0.06] p-8">
               <span className="font-[family-name:var(--font-rr-heading)] text-6xl text-[#00A7B7]/30">
                 {i + 1}
               </span>

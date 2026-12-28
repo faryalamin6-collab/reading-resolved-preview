@@ -26,7 +26,7 @@ const teamMembers = [
     bio: "Shireen Saamir brings over 20 years of specialized education experience and deep personal understanding. Certified in Orton-Gillingham, Structured Math, Structured Word Inquiry, and as an ABNLP/TLTA Master Practitioner, Shireen creates personalized pathways that transform struggle into success.",
   },
   {
-    name: "Samira Raza-Qureshi",
+    name: "Samira Raza Qureshi",
     initials: "SR",
     title: "Head of Educational Consulting",
     credentials: [

@@ -29,16 +29,15 @@ export function HomeHero() {
             <MessageButton />
           </div>
           <p className="text-base text-[#4a5a5e]">
-            Serving families in Mississauga, Oakville, Brampton and across
-            Ontario, online and in person.
+            Based in Mississauga &middot; In person at select locations and online worldwide.
           </p>
         </div>
 
         <div className="relative">
           <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-2xl shadow-[#14262b]/10">
             <Image
-              src="/images/hero-child.jpg"
-              alt="A young child reading a book at home"
+              src="/images/home-hero-pexels.jpg"
+              alt="A smiling boy with his school bag in a bright classroom"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"

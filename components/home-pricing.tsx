@@ -2,7 +2,7 @@ import { Eyebrow, Heading } from "./home-ui"
 
 const fees = [
   {
-    name: "Dyslexia Intervention",
+    name: "Literacy and Dyslexia Intervention",
     detail: "Reading, spelling and fluency, online or in person",
     duration: "45 minutes",
     price: "$70",
@@ -14,7 +14,7 @@ const fees = [
     price: "$70",
   },
   {
-    name: "Life and Emotional Coaching",
+    name: "Life & Emotional Coaching",
     detail: "Confidence, goal setting and speaking up, online or in person",
     duration: "60 minutes",
     price: "$125",
@@ -27,7 +27,7 @@ export function HomePricing() {
       <div className="mx-auto max-w-4xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow>Fees</Eyebrow>
-          <Heading className="mt-3 text-5xl md:text-6xl">Session fees</Heading>
+          <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">Session fees</Heading>
           <p className="mt-4 text-base text-[#4a5a5e]">
             All fees are per session, in Canadian dollars.
           </p>
@@ -51,6 +51,10 @@ export function HomePricing() {
             </li>
           ))}
         </ul>
+        <p className="mx-auto mt-8 max-w-2xl text-center text-base leading-relaxed text-[#4a5a5e]">
+          IEP Support and University Admissions are part of Academic Support,
+          at the same rate.
+        </p>
       </div>
     </section>
   )

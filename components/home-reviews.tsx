@@ -23,7 +23,7 @@ export function HomeReviews() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow>Family stories</Eyebrow>
-          <Heading className="mt-3 text-5xl md:text-6xl">In their own words</Heading>
+          <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">In their own words</Heading>
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {reviews.map((r) => (

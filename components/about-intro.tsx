@@ -33,7 +33,7 @@ export function AboutIntro() {
         <figure className="relative mx-auto w-full max-w-md">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl shadow-[#14262b]/10">
             <Image
-              src="/images/sakina-portrait.jpg"
+              src="/images/sakina-studio.jpg"
               alt="Sakina Khan, founder of Reading Resolved"
               fill
               priority

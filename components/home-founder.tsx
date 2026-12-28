@@ -15,7 +15,7 @@ export function HomeFounder() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] shadow-2xl shadow-[#14262b]/10">
           <Image
-            src="/images/sakina-portrait.jpg"
+            src="/images/sakina-studio.jpg"
             alt="Sakina Khan, founder of Reading Resolved"
             fill
             sizes="(max-width: 1024px) 100vw, 40vw"
@@ -25,7 +25,7 @@ export function HomeFounder() {
         <div className="flex flex-col gap-5">
           <Eyebrow>Meet our founder</Eyebrow>
           <div>
-            <Heading className="text-5xl md:text-6xl">Sakina Khan</Heading>
+            <Heading tone="teal" className="text-5xl md:text-6xl">Sakina Khan</Heading>
             <p className="mt-1 text-base font-semibold text-[#007f8b]">
               Founder and literacy specialist
             </p>

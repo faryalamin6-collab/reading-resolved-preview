@@ -13,14 +13,18 @@ export function Heading({
   children,
   className = "",
   as: Tag = "h2",
+  tone = "dark",
 }: {
   children: React.ReactNode
   className?: string
   as?: "h1" | "h2" | "h3"
+  tone?: "dark" | "teal" | "white"
 }) {
+  const color = { dark: "#14262b", teal: "#00A7B7", white: "#ffffff" }[tone]
   return (
     <Tag
-      className={`font-[family-name:var(--font-rr-heading)] font-normal uppercase leading-[0.95] tracking-wide text-[#14262b] ${className}`}
+      className={`font-[family-name:var(--font-rr-heading)] font-normal uppercase tracking-wide ${className}`}
+      style={{ lineHeight: 0.9, color }}
     >
       {children}
     </Tag>

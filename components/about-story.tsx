@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { Eyebrow, Heading } from "./home-ui"
 
 export function AboutStory() {
@@ -10,6 +11,19 @@ export function AboutStory() {
             It began in a Montessori classroom
           </Heading>
         </div>
+        <figure data-from="up" className="rr-reveal mt-10">
+          <Image
+            src="/images/about-story-tiles.jpg"
+            alt="A child building short words with blue letter tiles"
+            width={1400}
+            height={1050}
+            sizes="(min-width: 800px) 720px, 100vw"
+            className="w-full rounded-[2rem] shadow-xl shadow-[#14262b]/10"
+          />
+          <figcaption className="mt-3 text-center text-sm text-[#4a5a5e]">
+            From one of our sessions: building short words like mop with letter tiles.
+          </figcaption>
+        </figure>
         <div className="mt-10 flex flex-col gap-6 text-lg leading-relaxed text-[#4a5a5e]">
           <p>
             I noticed children who would happily explore every material in the
