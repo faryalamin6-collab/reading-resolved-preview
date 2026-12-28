@@ -269,7 +269,7 @@ export default function RegisterPage() {
           <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10">
             <CheckCircle2 className="h-10 w-10 text-primary" />
           </div>
-          <h1 className="font-serif text-3xl text-foreground">
+          <h1 className="font-serif text-5xl uppercase tracking-wide text-[#14262b]">
             Registration Submitted
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
@@ -296,19 +296,19 @@ export default function RegisterPage() {
 
   return (
     <>
-      <main>
+      <main className="text-[#14262b]">
         {/* Hero Header */}
-        <section className="border-b border-border bg-foreground py-16 lg:py-20">
+        <section className="bg-white pb-6 pt-10 lg:pb-8 lg:pt-16">
           <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-16">
             <div className="mx-auto max-w-2xl text-center">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/20 px-4 py-1.5 text-sm font-medium text-primary-foreground/80">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#00A7B7]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#007f8b]">
                 <GraduationCap className="h-4 w-4" />
                 Start Their Journey
               </div>
-              <h1 className="font-serif text-3xl text-background sm:text-4xl lg:text-5xl text-balance">
+              <h1 className="font-serif text-[2.75rem] uppercase leading-[0.95] tracking-wide text-[#14262b] sm:text-6xl lg:text-7xl text-balance">
                 Student Registration
               </h1>
-              <p className="mt-4 text-lg leading-relaxed text-background/70">
+              <p className="mt-5 text-base leading-relaxed text-[#4a5a5e] sm:text-lg">
                 Complete the form below so we can understand your child and create
                 a personalized plan for their success.
               </p>
@@ -317,7 +317,7 @@ export default function RegisterPage() {
         </section>
 
         {/* Progress Steps */}
-        <section className="border-b border-border bg-card">
+        <section className="bg-white">
           <div className="mx-auto max-w-3xl px-6 py-6">
             <div className="flex items-center justify-between">
               {steps.map((step, index) => {
@@ -377,14 +377,14 @@ export default function RegisterPage() {
         </section>
 
         {/* Form */}
-        <section className="py-12 lg:py-16">
+        <section className="bg-[#00A7B7]/[0.05] py-12 lg:py-16">
           <div className="mx-auto max-w-3xl px-6 sm:px-8">
-            <form onSubmit={handleSubmit} noValidate>
+            <form onSubmit={handleSubmit} noValidate className="rounded-3xl bg-white p-6 shadow-sm sm:p-10">
               {/* Step 1: Student Info */}
               {currentStep === 1 && (
                 <div className="animate-fade-in">
                   <div className="mb-8">
-                    <h2 className="font-serif text-2xl text-foreground">
+                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#14262b]">
                       Student Information
                     </h2>
                     <p className="mt-1 text-muted-foreground">
@@ -481,7 +481,7 @@ export default function RegisterPage() {
               {currentStep === 2 && (
                 <div className="animate-fade-in">
                   <div className="mb-8">
-                    <h2 className="font-serif text-2xl text-foreground">
+                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#14262b]">
                       Parent / Guardian Information
                     </h2>
                     <p className="mt-1 text-muted-foreground">
@@ -602,7 +602,7 @@ export default function RegisterPage() {
               {currentStep === 3 && (
                 <div className="animate-fade-in">
                   <div className="mb-8">
-                    <h2 className="font-serif text-2xl text-foreground">
+                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#14262b]">
                       Home Address
                     </h2>
                     <p className="mt-1 text-muted-foreground">
@@ -695,7 +695,7 @@ export default function RegisterPage() {
               {currentStep === 4 && (
                 <div className="animate-fade-in">
                   <div className="mb-8">
-                    <h2 className="font-serif text-2xl text-foreground">
+                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#14262b]">
                       Health & Learning Profile
                     </h2>
                     <p className="mt-1 text-muted-foreground">
@@ -888,7 +888,7 @@ export default function RegisterPage() {
               {currentStep === 5 && (
                 <div className="animate-fade-in">
                   <div className="mb-8">
-                    <h2 className="font-serif text-2xl text-foreground">
+                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#14262b]">
                       {"Your Child's"} Story
                     </h2>
                     <p className="mt-1 text-muted-foreground">
