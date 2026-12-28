@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, BookOpen, Calculator, Check, GraduationCap, Heart } from "lucide-react"
 import { bebas, montserrat } from "@/components/home-fonts"
@@ -54,7 +55,9 @@ type Program = {
   format: string[]
   link?: { href: string; text: string }
   note?: string
-  path?: { id: string; title: string; intro: string; steps: { label: string; text: string }[] }
+  image?: { src: string; alt: string; position?: string }
+  tiles?: { src: string; alt: string; label: string; position?: string }[]
+  extra?: { id?: string; title: string; intro: string; points: { label?: string; text: string }[] }[]
 }
 
 const programs: Program[] = [
@@ -78,6 +81,11 @@ const programs: Program[] = [
     ],
     format: ["45 minutes", "Online or in person", "$70 CAD a session"],
     link: { href: "/dyslexia-tutoring-mississauga", text: "Read more about specialist dyslexia intervention" },
+    image: {
+      src: "/images/programs-literacy.jpg",
+      alt: "Two children sorting alphabet cards at a bright yellow table",
+      position: "center 40%",
+    },
   },
   {
     id: "dyscalculia",
@@ -98,6 +106,11 @@ const programs: Program[] = [
       "Multisensory teaching, one step at a time",
     ],
     format: ["45 minutes", "Online or in person"],
+    image: {
+      src: "/images/programs-math.jpg",
+      alt: "A child's hands choosing coloured bead bars from a wooden math tray",
+      position: "center 60%",
+    },
   },
   {
     id: "academic",
@@ -115,32 +128,48 @@ const programs: Program[] = [
     includes: [
       "Math, writing, reading comprehension, science and test prep",
       "Study skills, organization and time management",
-      "IEP guidance: understanding the plan, reviewing school documents and spotting gaps in support",
       "School decisions: course selection, school transitions, alternative programs and graduation requirements",
-      "Parent coaching: preparing for school meetings and helping at home",
-      "University and college admissions for grades 10 to 12: supplementary applications, program choice, essays and scholarships",
+      "Parent coaching: helping your child at home",
     ],
     format: ["45 minutes", "Online or in person", "$70 CAD a session"],
-    path: {
-      id: "admissions",
-      title: "University and college admissions, grade by grade",
-      intro:
-        "Admissions coaching is about more than picking a school. It helps students discover who they are and find the right path, so they can apply with confidence to the programs they choose. Students can join at any stage.",
-      steps: [
-        {
-          label: "Grade 10",
-          text: "Discover strengths and the careers that fit them, choose courses that keep options open, and start building the academic skills they need.",
-        },
-        {
-          label: "Grade 11",
-          text: "Explore college and university options, plan courses, extracurriculars and admission requirements, start a portfolio, and build the writing and interview skills behind strong supplementary applications.",
-        },
-        {
-          label: "Grade 12",
-          text: "Narrow down the programs that fit, get guided through every university and college application, and complete supplementary applications with support.",
-        },
-      ],
-    },
+    tiles: [
+      { src: "/images/programs-tile-academic.jpg", alt: "A smiling teenage girl working through her notes with a teacher", label: "Academic Support", position: "30% center" },
+      { src: "/images/programs-tile-iep.jpg", alt: "Parents sitting with their daughter as she works on her schoolwork", label: "IEP Support" },
+      { src: "/images/programs-tile-admissions.jpg", alt: "Three older students looking through a book together in a library", label: "University Admissions" },
+    ],
+    extra: [
+      {
+        title: "IEP support",
+        intro:
+          "An IEP is an Individual Education Plan, the plan a school writes for a student who needs extra support. We help families make sense of it and speak up for their child.",
+        points: [
+          { text: "Understanding your child\u2019s plan" },
+          { text: "Reviewing school documents" },
+          { text: "Spotting gaps in support" },
+          { text: "Preparing for school meetings" },
+        ],
+      },
+      {
+        id: "admissions",
+        title: "University and college admissions",
+        intro:
+          "For grades 10 to 12. Admissions coaching helps students discover who they are and find the right path, so they can apply with confidence. Students can join at any stage.",
+        points: [
+          {
+            label: "Grade 10",
+            text: "Discover strengths and the careers that fit them, choose courses that keep options open, and build the academic skills they need.",
+          },
+          {
+            label: "Grade 11",
+            text: "Explore college and university options, plan courses, extracurriculars and admission requirements, start a portfolio, and build the writing and interview skills behind strong supplementary applications.",
+          },
+          {
+            label: "Grade 12",
+            text: "Narrow down the programs that fit, get guided through every application, and complete supplementary applications with support.",
+          },
+        ],
+      },
+    ],
   },
   {
     id: "coaching",
@@ -162,6 +191,11 @@ const programs: Program[] = [
     ],
     format: ["60 minutes", "Online or in person", "$125 CAD a session"],
     note: "This is coaching, not therapy.",
+    image: {
+      src: "/images/programs-coaching.jpg",
+      alt: "A smiling girl raising her hand for a high five with her teacher",
+      position: "25% 30%",
+    },
   },
 ]
 
@@ -174,18 +208,53 @@ const stages = [
 ]
 
 function ProgramSection({ p, tinted }: { p: Program; tinted: boolean }) {
+  const box = `rounded-3xl p-8 ${tinted ? "bg-white" : "bg-[#00A7B7]/[0.06]"}`
   return (
     <section id={p.id} className={`scroll-mt-24 py-20 lg:py-24 ${tinted ? "bg-[#00A7B7]/[0.06]" : "bg-white"}`}>
       <div className="mx-auto max-w-6xl px-6">
+        {/* A picture opens each program, so there is a break between them */}
+        {p.image && (
+          <div className="rr-img mb-10 overflow-hidden rounded-[2rem] shadow-xl shadow-[#14262b]/10">
+            <Image
+              src={p.image.src}
+              alt={p.image.alt}
+              width={1600}
+              height={900}
+              sizes="(min-width: 1200px) 1100px, 100vw"
+              className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]"
+              style={{ objectPosition: p.image.position ?? "center" }}
+            />
+          </div>
+        )}
+        {p.tiles && (
+          <ul className="mb-10 grid grid-cols-3 gap-3 sm:gap-6">
+            {p.tiles.map((t) => (
+              <li key={t.label}>
+                <div className="overflow-hidden rounded-2xl shadow-lg shadow-[#14262b]/10 sm:rounded-[1.5rem]">
+                  <Image
+                    src={t.src}
+                    alt={t.alt}
+                    width={1000}
+                    height={669}
+                    sizes="(min-width: 1200px) 360px, 33vw"
+                    className="aspect-square w-full object-cover sm:aspect-[4/3]"
+                    style={{ objectPosition: t.position ?? "center" }}
+                  />
+                </div>
+                <p className="mt-3 text-center text-sm font-bold leading-tight text-[#007f8b] sm:text-base">{t.label}</p>
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="max-w-3xl">
-          <Eyebrow>{p.label}</Eyebrow>
-          <Heading className="mt-3 text-5xl md:text-6xl">{p.title}</Heading>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#14262b]">{p.label}</p>
+          <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">{p.title}</Heading>
           <p className="mt-5 text-lg leading-relaxed text-[#4a5a5e]">{p.intro}</p>
           {p.note && <p className="mt-3 text-base font-semibold text-[#007f8b]">{p.note}</p>}
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <div className={`rounded-3xl p-8 ${tinted ? "bg-white" : "bg-[#00A7B7]/[0.06]"}`}>
-            <Heading as="h3" className="text-3xl">Who it helps</Heading>
+          <div className={box}>
+            <Heading as="h3" tone="teal" className="text-3xl">Who it helps</Heading>
             <ul className="mt-5 flex flex-col gap-3">
               {p.who.map((w) => (
                 <li key={w} className="flex items-start gap-3 text-base leading-relaxed">
@@ -195,8 +264,8 @@ function ProgramSection({ p, tinted }: { p: Program; tinted: boolean }) {
               ))}
             </ul>
           </div>
-          <div className={`rounded-3xl p-8 ${tinted ? "bg-white" : "bg-[#00A7B7]/[0.06]"}`}>
-            <Heading as="h3" className="text-3xl">What we work on</Heading>
+          <div className={box}>
+            <Heading as="h3" tone="teal" className="text-3xl">What we work on</Heading>
             <ul className="mt-5 flex flex-col gap-3">
               {p.includes.map((w) => (
                 <li key={w} className="flex items-start gap-3 text-base leading-relaxed">
@@ -206,47 +275,51 @@ function ProgramSection({ p, tinted }: { p: Program; tinted: boolean }) {
               ))}
             </ul>
           </div>
+          {p.extra?.map((e) => (
+            <div key={e.title} id={e.id} className={`${box} ${e.id ? "scroll-mt-24" : ""}`}>
+              <Heading as="h3" tone="teal" className="text-3xl">{e.title}</Heading>
+              <p className="mt-4 text-base leading-relaxed text-[#4a5a5e]">{e.intro}</p>
+              <ul className="mt-5 flex flex-col gap-3">
+                {e.points.map((pt) => (
+                  <li key={pt.text} className="flex items-start gap-3 text-base leading-relaxed">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[#00A7B7]" />
+                    <span>
+                      {pt.label && <strong className="font-bold text-[#14262b]">{pt.label}: </strong>}
+                      {pt.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        {p.path && (
-          <div id={p.path.id} className="mt-12 scroll-mt-24">
-            <Heading as="h3" className="text-4xl md:text-5xl" tone="teal">
-              {p.path.title}
-            </Heading>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#4a5a5e]">{p.path.intro}</p>
-            <ol className="mt-8 grid gap-4 md:grid-cols-3">
-              {p.path.steps.map((s, i) => (
-                <li
-                  key={s.label}
-                  className={`rr-reveal rounded-2xl p-6 ${tinted ? "bg-white" : "bg-[#00A7B7]/[0.06]"}`}
-                  style={{ ["--d" as string]: `${i * 90}ms` }}
-                >
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#007f8b]">{s.label}</p>
-                  <p className="mt-3 text-base leading-relaxed">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
         <div className="mt-8 flex flex-col gap-6">
-          <ul className="flex flex-wrap gap-2">
+          <ul className="flex flex-wrap items-center gap-2">
             {p.format.map((f) => (
               <li key={f} className="whitespace-nowrap rounded-full bg-[#00A7B7] px-4 py-2 text-sm font-bold text-white">
                 {f}
               </li>
             ))}
-          </ul>
-          <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:gap-6">
-            {p.link && (
-              <Link
-                href={p.link.href}
-                className="inline-flex items-center gap-2 text-base font-bold text-[#007f8b] hover:underline sm:whitespace-nowrap"
+            <li>
+              {/* Outlined, the same size as the pills beside it */}
+              <a
+                href="/book"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-[#00A7B7] px-4 py-[6px] text-sm font-bold text-[#007f8b] transition hover:bg-[#00A7B7]/10"
               >
-                {p.link.text}
+                Book My Free Consultation
                 <ArrowRight className="h-4 w-4 shrink-0" />
-              </Link>
-            )}
-            <BookButton />
-          </div>
+              </a>
+            </li>
+          </ul>
+          {p.link && (
+            <Link
+              href={p.link.href}
+              className="inline-flex items-center gap-2 text-base font-bold text-[#007f8b] hover:underline sm:whitespace-nowrap"
+            >
+              {p.link.text}
+              <ArrowRight className="h-4 w-4 shrink-0" />
+            </Link>
+          )}
         </div>
       </div>
     </section>
