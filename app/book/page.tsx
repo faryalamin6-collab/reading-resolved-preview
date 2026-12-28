@@ -8,7 +8,7 @@ import { BookCalendly } from "@/components/book-calendly"
 export const metadata: Metadata = {
   title: "Book Your Free Consultation | Reading Resolved",
   description:
-    "Book a free 15 minute call with a reading specialist, online or in person in Mississauga, to talk about your child's needs and the right next step.",
+    "Book a free 30 minute call with a reading specialist, online or in person in Mississauga, to talk about your child's needs and the right next step.",
 }
 
 export default function BookPage() {
@@ -22,9 +22,11 @@ export default function BookPage() {
           Book your free consultation
         </Heading>
         <p className="max-w-2xl text-lg leading-relaxed text-[#4a5a5e]">
-          A free 15 minute call with a reading specialist, online or in person
-          in Mississauga. We&apos;ll talk about your child&apos;s needs and the
-          right next step for them.
+          A free 30 minute call with a reading specialist. We&apos;ll talk
+          about your child&apos;s needs and the right next step for them.
+        </p>
+        <p className="text-base text-[#4a5a5e]">
+          Based in Mississauga &middot; In person at select locations and online worldwide.
         </p>
         <p className="text-sm font-semibold text-[#007f8b]">
           No obligation. Your confirmation email arrives straight away.
@@ -44,6 +46,15 @@ export default function BookPage() {
           >
             <Phone className="h-4 w-4" />
             (647) 632 5801
+          </a>
+          ,{" "}
+          <a
+            href="https://wa.me/16476325801"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#007f8b] underline underline-offset-4"
+          >
+            message us on WhatsApp
           </a>{" "}
           or{" "}
           <Link
