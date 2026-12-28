@@ -235,7 +235,7 @@ function ProgramSection({ p, tinted }: { p: Program; tinted: boolean }) {
               </li>
             ))}
           </ul>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+          <div className="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:gap-6">
             {p.link && (
               <Link
                 href={p.link.href}
