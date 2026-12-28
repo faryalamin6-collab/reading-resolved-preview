@@ -62,7 +62,7 @@ export default function FaqPage() {
           <div className="mx-auto flex max-w-3xl flex-col gap-16 px-6">
             {faqGroups.map((g) => (
               <div key={g.id} id={g.id} className="scroll-mt-24">
-                <Heading className="text-4xl md:text-5xl">{g.title}</Heading>
+                <Heading tone="teal" className="text-4xl md:text-5xl">{g.title}</Heading>
                 <div className="mt-6">
                   <FaqAccordion faqs={g.faqs} idPrefix={g.id} />
                 </div>
