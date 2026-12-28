@@ -38,7 +38,7 @@ const team = [
 
 export function AboutTeam() {
   return (
-    <section id="team" className="bg-[#00A7B7]/[0.06] py-20 lg:py-24">
+    <section id="team" className="scroll-mt-24 bg-[#00A7B7]/[0.06] py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow>Our team</Eyebrow>
