@@ -28,7 +28,7 @@ export default function BookPage() {
         <p className="text-base text-[#4a5a5e]">
           Based in Mississauga &middot; In person at select locations and online worldwide.
         </p>
-        <p className="text-sm font-semibold text-[#007f8b]">
+        <p className="text-base font-semibold text-[#007f8b]">
           No obligation. Your confirmation email arrives straight away.
         </p>
       </section>
@@ -37,7 +37,7 @@ export default function BookPage() {
         <BookCalendly />
       </section>
 
-      <section className="mx-auto max-w-3xl px-6 pb-20 pt-8 text-center">
+      <section className="mx-auto max-w-3xl px-6 pb-20 pt-4 text-center">
         <p className="text-base leading-relaxed text-[#4a5a5e]">
           Would you rather talk first? Call or text{" "}
           <a
