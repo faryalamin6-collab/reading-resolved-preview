@@ -93,7 +93,7 @@ export default function DyslexiaTutoringMississaugaPage() {
         <TrustStrip />
 
         {/* Signs parents notice */}
-        <section className="overflow-hidden bg-white py-20 lg:py-24">
+        <section className="overflow-hidden bg-white pb-20 pt-10 lg:pb-24 lg:pt-14">
           <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:items-center">
             <div>
               <Eyebrow>Is this your child?</Eyebrow>
@@ -105,10 +105,10 @@ export default function DyslexiaTutoringMississaugaPage() {
               </p>
               <figure data-from="up" className="rr-reveal mt-8">
                 <Image
-                  src="/images/gallery-4.jpg"
+                  src="/images/signs-book.jpg"
                   alt="A picture word book with short words matched to pictures"
-                  width={1000}
-                  height={750}
+                  width={1200}
+                  height={516}
                   sizes="(min-width: 1024px) 560px, 100vw"
                   className="w-full rounded-3xl shadow-xl shadow-[#14262b]/10"
                 />
