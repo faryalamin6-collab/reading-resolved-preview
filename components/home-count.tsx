@@ -34,7 +34,9 @@ export function CountUp({
         setStarted(true)
         const start = performance.now()
         const tick = (now: number) => {
-          const t = Math.min((now - start) / duration, 1)
+          // The first frame's time can be a little earlier than start, so
+          // keep t between 0 and 1 and the number never goes below zero
+          const t = Math.min(Math.max((now - start) / duration, 0), 1)
           const eased = 1 - Math.pow(1 - t, 3)
           setValue(to * eased)
           if (t < 1) requestAnimationFrame(tick)
