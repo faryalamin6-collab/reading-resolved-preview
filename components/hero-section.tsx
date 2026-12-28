@@ -132,7 +132,7 @@ export function HeroSection() {
         <div className="mx-auto max-w-3xl px-6 lg:max-w-none lg:px-16 xl:px-24">
           {/* Location + service statement for local & AI search */}
           <p className="mb-6 text-sm font-medium uppercase tracking-wide text-primary md:text-base">
-            {"Serving families in Mississauga, Oakville, Brampton, and across Ontario \u2014 online and in person."}
+            {"Serving families in Mississauga and across Ontario, online and in person."}
           </p>
 
           <h2 className="mb-6 font-serif text-2xl leading-tight text-foreground md:text-3xl lg:text-4xl">
