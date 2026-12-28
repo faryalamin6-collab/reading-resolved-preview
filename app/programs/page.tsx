@@ -227,8 +227,8 @@ function ProgramSection({ p, tinted }: { p: Program; tinted: boolean }) {
             </ol>
           </div>
         )}
-        <div className="mt-8 flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
-          <ul className="flex flex-wrap gap-2 xl:flex-nowrap">
+        <div className="mt-8 flex flex-col gap-6">
+          <ul className="flex flex-wrap gap-2">
             {p.format.map((f) => (
               <li key={f} className="whitespace-nowrap rounded-full bg-[#00A7B7] px-4 py-2 text-sm font-bold text-white">
                 {f}
@@ -239,7 +239,7 @@ function ProgramSection({ p, tinted }: { p: Program; tinted: boolean }) {
             {p.link && (
               <Link
                 href={p.link.href}
-                className="inline-flex items-center gap-2 whitespace-nowrap text-base font-bold text-[#007f8b] hover:underline"
+                className="inline-flex items-center gap-2 text-base font-bold text-[#007f8b] hover:underline sm:whitespace-nowrap"
               >
                 {p.link.text}
                 <ArrowRight className="h-4 w-4 shrink-0" />
