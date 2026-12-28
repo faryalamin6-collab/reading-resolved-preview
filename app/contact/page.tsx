@@ -16,7 +16,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { bebas, montserrat } from "@/components/home-fonts"
 import { BookButton, Eyebrow, Heading } from "@/components/home-ui"
-import { PhotoBand } from "@/components/rr-shared"
+import Image from "next/image"
 
 declare global {
   interface Window {
@@ -98,25 +98,34 @@ export default function ContactPage() {
       >
         {/* Hero */}
         <section className="bg-white">
-          <div className="mx-auto max-w-4xl px-6 pb-12 pt-10 text-center lg:pb-16 lg:pt-16">
-            <p className="mx-auto w-fit rounded-full bg-[#00A7B7]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#007f8b]">
-              Contact us
-            </p>
-            <Heading as="h1" className="mt-6 text-[2.5rem] sm:text-6xl md:text-7xl">
-              Talk to us about{" "}
-              <span className="text-[#00A7B7]">your child&rsquo;s learning.</span>
-            </Heading>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#4a5a5e] sm:text-lg">
-              Book a free consultation, send us a message or give us a call.
-              There are no wrong questions, and you don&rsquo;t need a diagnosis
-              to reach out.
-            </p>
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-14 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pb-20 lg:pt-14">
+            <div className="text-center lg:text-left">
+              <p className="rr-reveal mx-auto w-fit rounded-full bg-[#00A7B7]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#007f8b] lg:mx-0">
+                Contact us
+              </p>
+              <Heading as="h1" className="rr-reveal rr-d1 mt-6 text-[2.5rem] sm:text-6xl md:text-7xl">
+                Talk to us about{" "}
+                <span className="text-[#00A7B7]">your child&rsquo;s learning.</span>
+              </Heading>
+              <p className="rr-reveal rr-d2 mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#4a5a5e] sm:text-lg lg:mx-0">
+                Book a free consultation, send us a message or give us a call.
+                There are no wrong questions, and you don&rsquo;t need a diagnosis
+                to reach out.
+              </p>
+            </div>
+            <div className="rr-reveal rr-img rr-d2 mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] shadow-xl shadow-[#14262b]/10 lg:max-w-none">
+              <Image
+                src="/images/contact-photo.jpg"
+                alt="A smiling parent on a phone call at home"
+                width={1170}
+                height={780}
+                priority
+                sizes="(min-width: 1024px) 480px, 384px"
+                className="aspect-[4/5] w-full object-cover"
+                style={{ objectPosition: "right center" }}
+              />
+            </div>
           </div>
-          <PhotoBand
-            src="/images/contact-photo.jpg"
-            alt="A smiling parent on a phone call at home"
-            position="right center"
-          />
         </section>
 
         <section className="bg-[#00A7B7]/[0.06] py-16 lg:py-20">
