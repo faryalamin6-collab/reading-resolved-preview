@@ -8,8 +8,8 @@ const photos = [
     alt: "A young girl on a rug arranging wooden letter tiles",
   },
   {
-    src: "/images/about-moment-cards.jpg",
-    alt: "Two children's hands sorting letter cards on a yellow table",
+    src: "/images/about-moment-reading.jpg",
+    alt: "A young girl reading a book on a blue sofa, holding her soft toy",
   },
 ]
 
