@@ -19,7 +19,7 @@ export function AboutFounder() {
     <section className="bg-white py-20 lg:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[7fr_5fr] lg:gap-16">
         <div className="flex flex-col gap-5">
-          <Eyebrow>Our founder</Eyebrow>
+          <Eyebrow>Meet our founder</Eyebrow>
           <div>
             <Heading className="text-5xl md:text-6xl">Sakina Khan</Heading>
             <p className="mt-1 text-base font-semibold text-[#007f8b]">

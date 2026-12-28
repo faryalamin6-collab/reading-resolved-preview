@@ -6,25 +6,25 @@ export function AboutStory() {
     <section id="story" className="bg-[#00A7B7]/[0.06] py-20 lg:py-24">
       <div className="mx-auto max-w-3xl px-6">
         <div className="text-center">
-          <Eyebrow>Our story</Eyebrow>
+          <Eyebrow>A letter from Sakina</Eyebrow>
           <Heading className="mt-3 text-5xl md:text-6xl">
             It began in a Montessori classroom
           </Heading>
         </div>
         <figure data-from="up" className="rr-reveal mt-10">
           <Image
-            src="/images/about-story-tiles.jpg"
-            alt="A child building short words with blue letter tiles"
-            width={1400}
-            height={1050}
+            src="/images/about-montessori.jpg"
+            alt="A boy sitting on a red mat in a Montessori classroom, sorting wooden tablets"
+            width={1600}
+            height={1067}
             sizes="(min-width: 800px) 720px, 100vw"
             className="w-full rounded-[2rem] shadow-xl shadow-[#14262b]/10"
           />
           <figcaption className="mt-3 text-center text-base text-[#4a5a5e]">
-            From one of our sessions: building short words like mop with letter tiles.
+            Hands on materials in a Montessori classroom.
           </figcaption>
         </figure>
-        <div className="mt-10 flex flex-col gap-6 text-lg leading-relaxed text-[#4a5a5e]">
+        <div className="mt-10 flex flex-col gap-6 text-center text-lg leading-relaxed text-[#4a5a5e]">
           <p>
             I noticed children who would happily explore every material in the
             room but carefully avoid the one area where words lived. It wasn&rsquo;t
@@ -53,7 +53,10 @@ export function AboutStory() {
             support, from dyslexia intervention to academic coaching and emotional
             coaching. Children need more than tutoring. They need someone who stays.
           </p>
-          <p className="text-base font-bold text-[#007f8b]">Sakina Khan, founder</p>
+          <p className="flex flex-col items-center gap-1">
+            <span className="text-lg font-bold text-[#14262b]">Sakina Khan</span>
+            <span className="text-base font-light text-[#7a888b]">Founder, Reading Resolved</span>
+          </p>
         </div>
       </div>
     </section>

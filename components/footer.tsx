@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Mail, MapPin, Phone } from "lucide-react"
+import { socialProfiles } from "@/lib/social"
 
 export function Footer() {
   return (
@@ -31,6 +32,22 @@ export function Footer() {
               <Mail className="h-3.5 w-3.5 text-primary" />
               readingresolved@gmail.com
             </a>
+            {socialProfiles.length > 0 && (
+              <div className="mt-1 flex items-center gap-2">
+                {socialProfiles.map((s) => (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Reading Resolved on ${s.name}`}
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white"
+                  >
+                    <s.icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Quick Links */}

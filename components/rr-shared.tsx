@@ -25,8 +25,10 @@ export function PageHero({
   imagePosition?: string
 }) {
   return (
-    <section className="bg-white">
-      <div className="mx-auto max-w-5xl px-6 pb-14 pt-10 text-center lg:pb-20 lg:pt-16">
+    <section className="flex flex-col bg-white">
+      {/* On phones the photo sits right under the heading; on computers it
+          comes after the words and buttons */}
+      <div className="order-1 mx-auto w-full max-w-5xl px-6 pt-10 text-center lg:pt-16">
         <p className="rr-reveal mx-auto w-fit rounded-full bg-[#00A7B7]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#007f8b]">
           {eyebrow}
         </p>
@@ -39,7 +41,14 @@ export function PageHero({
             </>
           )}
         </Heading>
-        <p className="rr-reveal rr-d2 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#4a5a5e] sm:text-lg">
+      </div>
+      {image && (
+        <div className="order-2 mt-8 lg:order-4 lg:mt-0">
+          <PhotoBand src={image} alt={imageAlt} position={imagePosition} />
+        </div>
+      )}
+      <div className={`order-3 mx-auto w-full max-w-5xl px-6 text-center ${image ? "pb-14 lg:pb-16" : "pb-14 lg:pb-20"}`}>
+        <p className={`rr-reveal rr-d2 mx-auto max-w-2xl text-base leading-relaxed text-[#4a5a5e] sm:text-lg ${image ? "mt-0 lg:mt-6" : "mt-6"}`}>
           {text}
         </p>
         {children ?? (
@@ -49,7 +58,6 @@ export function PageHero({
           </div>
         )}
       </div>
-      {image && <PhotoBand src={image} alt={imageAlt} position={imagePosition} />}
     </section>
   )
 }
@@ -99,7 +107,17 @@ export function TrustStrip() {
           {trust.map((t) => (
             <li key={t.label} className="text-center">
               <p className="font-[family-name:var(--font-rr-heading)] text-5xl text-[#00A7B7]">
-                {t.value}
+                {t.value === "1 on 1" ? (
+                  // The heading font only has capitals, so "on" is set in the
+                  // body font to keep it lower case
+                  <>
+                    1{" "}
+                    <span className="font-[family-name:var(--font-rr-body)] text-3xl font-bold lowercase">on</span>{" "}
+                    1
+                  </>
+                ) : (
+                  t.value
+                )}
               </p>
               <p className="mt-1 text-sm font-semibold text-[#4a5a5e]">{t.label}</p>
             </li>
