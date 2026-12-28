@@ -305,7 +305,7 @@ export default function ContactPage() {
                       <Mail className="mt-1 h-5 w-5 shrink-0 text-[#00A7B7]" />
                       <span>
                         <span className="block text-sm font-semibold text-[#4a5a5e]">Email</span>
-                        <span className="break-all text-lg font-bold">readingresolved@gmail.com</span>
+                        <span className="text-lg font-bold">readingresolved<wbr />@gmail.com</span>
                       </span>
                     </a>
                   </li>
