@@ -1,6 +1,7 @@
 import { bebas, montserrat } from "@/components/home-fonts"
 import { AboutIntro } from "@/components/about-intro"
 import { AboutStory } from "@/components/about-story"
+import { AboutMoments } from "@/components/about-moments"
 import { AboutValues } from "@/components/about-values"
 import { AboutFounder } from "@/components/about-founder"
 import { AboutTeam } from "@/components/about-team"
@@ -22,6 +23,7 @@ export default function AboutPage() {
       >
         <AboutIntro />
         <AboutStory />
+        <AboutMoments />
         <AboutValues />
         <AboutFounder />
         <AboutTeam />
