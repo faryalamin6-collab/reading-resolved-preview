@@ -97,7 +97,7 @@ export default function DyslexiaTutoringMississaugaPage() {
           <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:items-center">
             <div>
               <Eyebrow>Is this your child?</Eyebrow>
-              <Heading className="mt-3 text-5xl md:text-6xl">Signs parents often notice</Heading>
+              <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">Signs parents often notice</Heading>
               <p className="mt-4 text-lg leading-relaxed text-[#4a5a5e]">
                 Your child doesn&rsquo;t need a dyslexia diagnosis to start. If
                 reading or spelling feels harder for them than it should, we can
@@ -139,7 +139,7 @@ export default function DyslexiaTutoringMississaugaPage() {
           <div className="mx-auto max-w-5xl px-6">
             <div className="mx-auto max-w-2xl text-center">
               <Eyebrow>More than tutoring</Eyebrow>
-              <Heading className="mt-3 text-5xl md:text-6xl">Tutoring or literacy intervention?</Heading>
+              <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">Tutoring or literacy intervention?</Heading>
               <p className="mt-4 text-lg leading-relaxed text-[#4a5a5e]">
                 Tutoring has its place. When a child keeps struggling with
                 reading, though, they usually need the foundations taught
@@ -181,7 +181,7 @@ export default function DyslexiaTutoringMississaugaPage() {
           <div className="mx-auto max-w-6xl px-6">
             <div className="mx-auto max-w-2xl text-center">
               <Eyebrow>How we help</Eyebrow>
-              <Heading className="mt-3 text-5xl md:text-6xl">Two proven approaches</Heading>
+              <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">Two proven approaches</Heading>
               <p className="mt-4 text-lg leading-relaxed text-[#4a5a5e]">
                 Our specialists are trained in both and choose what each child
                 needs. We work on phonics, decoding, fluency, spelling and
@@ -204,7 +204,7 @@ export default function DyslexiaTutoringMississaugaPage() {
                     className="aspect-[16/10] w-full object-cover"
                   />
                   <div className="p-7">
-                    <Heading as="h3" tone="teal" className="text-4xl">
+                    <Heading as="h3" className="text-4xl">
                       {a.title}
                     </Heading>
                     <p className="mt-3 text-base leading-relaxed text-[#4a5a5e]">{a.text}</p>
@@ -346,7 +346,7 @@ export default function DyslexiaTutoringMississaugaPage() {
           <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[1fr_1.2fr] lg:items-center">
             <div>
               <Eyebrow>Who you&rsquo;ll work with</Eyebrow>
-              <Heading className="mt-3 text-5xl md:text-6xl">Trained, experienced specialists</Heading>
+              <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">Trained, experienced specialists</Heading>
               <p className="mt-4 text-lg leading-relaxed text-[#4a5a5e]">
                 Founder Sakina Khan is Orton Gillingham certified and a
                 Structured Word Inquiry coach, with more than 25 years in
