@@ -120,14 +120,27 @@ export function RevealObserver() {
     }
     scan(skipOnScreen)
 
-    // Pages that render more content later (for example after a click)
+    // A page opened from the menu can arrive a moment after this runs, and it
+    // brings a new main element, so watch the whole page for changes and scan
+    // again whenever something new shows up.
     let pending = 0
-    const mutations = new MutationObserver(() => {
+    const rescan = () => {
       window.clearTimeout(pending)
-      pending = window.setTimeout(() => scan(), 120)
+      pending = window.setTimeout(() => scan(skipOnScreen), 100)
+    }
+    const mutations = new MutationObserver((records) => {
+      // A new page or section: tag it straight away, before it is painted
+      const bigChange = records.some((r) =>
+        Array.from(r.addedNodes).some(
+          (n) => n instanceof HTMLElement && (n.tagName === "MAIN" || n.tagName === "SECTION" || !!n.querySelector?.("main, section")),
+        ),
+      )
+      if (bigChange) scan(skipOnScreen)
+      else rescan()
     })
-    const main = document.querySelector("main")
-    if (main) mutations.observe(main, { childList: true, subtree: true })
+    mutations.observe(document.body, { childList: true, subtree: true })
+    const later = [150, 500, 1200].map((t) => window.setTimeout(() => scan(skipOnScreen), t))
+    window.addEventListener("scroll", rescan, { passive: true })
 
     // Safety net: anything on screen that has not appeared after a moment is shown
     const safety = window.setTimeout(() => {
@@ -143,6 +156,8 @@ export function RevealObserver() {
     return () => {
       watcher.disconnect()
       mutations.disconnect()
+      window.removeEventListener("scroll", rescan)
+      later.forEach((t) => window.clearTimeout(t))
       window.clearTimeout(pending)
       window.clearTimeout(safety)
       timers.forEach((t) => window.clearTimeout(t))
