@@ -4,13 +4,14 @@ import { AboutStory } from "@/components/about-story"
 import { AboutValues } from "@/components/about-values"
 import { AboutFounder } from "@/components/about-founder"
 import { AboutTeam } from "@/components/about-team"
+import { AboutGallery } from "@/components/about-gallery"
 import { HomeClosing } from "@/components/home-closing"
 import { StickyCTA } from "@/components/sticky-cta"
 
 export const metadata = {
   title: "About Reading Resolved | Sakina Khan and Our Specialists",
   description:
-    "Meet Sakina Khan and the Reading Resolved team: experienced specialists in literacy intervention, academic coaching and emotional coaching for children in Mississauga and online.",
+    "Meet Sakina Khan and the Reading Resolved team: experienced specialists in literacy intervention, academic support and Life & Emotional Coaching for children in Mississauga and online.",
 }
 
 export default function AboutPage() {
@@ -24,6 +25,7 @@ export default function AboutPage() {
         <AboutValues />
         <AboutFounder />
         <AboutTeam />
+        <AboutGallery />
         <HomeClosing />
       </main>
       <StickyCTA />
