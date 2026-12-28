@@ -16,20 +16,20 @@
     --card-foreground: 210 20% 14%;
     --popover: 0 0% 100%;
     --popover-foreground: 210 20% 14%;
-    --primary: 174 52% 40%;
+    --primary: 186 100% 33%;
     --primary-foreground: 0 0% 100%;
     --secondary: 34 30% 90%;
     --secondary-foreground: 210 20% 14%;
     --muted: 40 15% 93%;
     --muted-foreground: 210 10% 40%;
-    --accent: 174 40% 92%;
-    --accent-foreground: 174 52% 25%;
+    --accent: 186 60% 94%;
+    --accent-foreground: 186 100% 25%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 40 15% 88%;
     --input: 40 15% 88%;
-    --ring: 174 52% 40%;
-    --chart-1: 174 52% 40%;
+    --ring: 186 100% 33%;
+    --chart-1: 186 100% 33%;
     --chart-2: 34 80% 55%;
     --chart-3: 210 20% 30%;
     --chart-4: 174 40% 60%;
@@ -37,12 +37,12 @@
     --radius: 0.75rem;
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 174 52% 40%;
+    --sidebar-primary: 186 100% 33%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 174 40% 92%;
-    --sidebar-accent-foreground: 174 52% 25%;
+    --sidebar-accent: 186 60% 94%;
+    --sidebar-accent-foreground: 186 100% 25%;
     --sidebar-border: 40 15% 88%;
-    --sidebar-ring: 174 52% 40%;
+    --sidebar-ring: 186 100% 33%;
   }
 }
 
@@ -131,21 +131,43 @@
   }
 }
 
-/* Scroll in motion. Items marked rr-reveal start hidden only once the page
-   script has run (html.rr-js), then fade in and rise into place when they
-   reach the screen. People who turn off motion get the fade without the rise. */
-html.rr-js .rr-reveal {
+/* Scroll in motion. Items start hidden only once the page script has run
+   (html.rr-js), then fade in and rise into place one after another when they
+   reach the screen. Photos also settle from a slight zoom. When the motion is
+   over the item is marked rr-done and goes back to its own styles. People who
+   turn off motion get a short fade without the rise. */
+html.rr-js :is(.rr-reveal, .rr-auto):not(.rr-done) {
   opacity: 0;
-  transform: translateY(24px);
-  transition-property: opacity, transform;
-  transition-duration: 700ms;
-  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-delay: var(--d, 0ms);
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 800ms cubic-bezier(0.22, 0.8, 0.24, 1) var(--d, 0ms),
+    transform 800ms cubic-bezier(0.22, 0.8, 0.24, 1) var(--d, 0ms);
+  will-change: opacity, transform;
 }
-html.rr-js .rr-reveal.rr-in {
+html.rr-js .rr-img:not(.rr-done) {
+  transform: translate3d(0, 18px, 0) scale(1.04);
+}
+html.rr-js :is(.rr-reveal, .rr-auto).rr-in:not(.rr-done) {
   opacity: 1;
   transform: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  html.rr-js .rr-reveal { transform: none; }
+.rr-d1 { --d: 110ms; }
+.rr-d2 { --d: 220ms; }
+.rr-d3 { --d: 330ms; }
+.rr-d4 { --d: 440ms; }
+/* If the page script never starts, show everything after a moment. */
+@keyframes rr-show { to { opacity: 1; transform: none; } }
+html.rr-js:not(.rr-ready) .rr-reveal {
+  animation: rr-show 0.6s ease 2.5s forwards;
 }
+@media (prefers-reduced-motion: reduce) {
+  html.rr-js :is(.rr-reveal, .rr-auto):not(.rr-done),
+  html.rr-js .rr-img:not(.rr-done) {
+    transform: none;
+    transition: opacity 400ms ease var(--d, 0ms);
+  }
+}
+
+/* Fewer single words left alone on the last line */
+main p, main li { text-wrap: pretty; }
+main h1, main h2, main h3 { text-wrap: balance; }

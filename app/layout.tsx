@@ -4,6 +4,7 @@ import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { AnalyticsTracker } from '@/components/analytics-tracker'
 import { RevealObserver } from '@/components/rr-reveal'
+import { bebas, montserrat } from '@/components/home-fonts'
 
 import './globals.css'
 
@@ -19,7 +20,7 @@ const dmSerif = DM_Serif_Display({
 })
 
 export const viewport: Viewport = {
-  themeColor: '#469e94',
+  themeColor: '#00A7B7',
   width: 'device-width',
   initialScale: 1,
 }
@@ -44,6 +45,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Lets the scroll in motion start before the page is painted */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if('IntersectionObserver' in window){document.documentElement.classList.add('rr-js')}`,
+          }}
+        />
         {/* Meta Pixel Code */}
         <script
           dangerouslySetInnerHTML={{
@@ -120,7 +127,7 @@ export default function RootLayout({
         {/* End Google Tag Manager */}
       </head>
       <body
-        className={`${dmSans.variable} ${dmSerif.variable} font-sans antialiased`}
+        className={`${dmSans.variable} ${dmSerif.variable} ${bebas.variable} ${montserrat.variable} font-sans antialiased`}
       >
         {/* Google Tag Manager (noscript) */}
         <noscript>
