@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { Phone } from "lucide-react"
 import { bebas, montserrat } from "@/components/home-fonts"
@@ -16,7 +17,20 @@ export default function BookPage() {
     <main
       className={`${bebas.variable} ${montserrat.variable} bg-white font-[family-name:var(--font-rr-body)] text-[#14262b]`}
     >
-      <section className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-6 pb-6 pt-12 text-center lg:pt-16">
+      {/* A short photo banner: edge to edge on phones, a rounded band on computers */}
+      <div className="mx-auto w-full max-w-5xl sm:px-6 sm:pt-8">
+        <Image
+          src="/images/book-hero.jpg"
+          alt="A mother and her son reading a book together on the living room floor"
+          width={1600}
+          height={1067}
+          priority
+          sizes="(min-width: 1024px) 976px, 100vw"
+          className="aspect-[2/1] w-full object-cover sm:aspect-[3/1] sm:rounded-[2rem]"
+          style={{ objectPosition: "center 28%" }}
+        />
+      </div>
+      <section className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-6 pb-6 pt-8 text-center lg:pt-10">
         <Eyebrow>Free consultation</Eyebrow>
         <Heading as="h1" className="text-5xl md:text-6xl lg:text-7xl">
           Book your free consultation
