@@ -324,8 +324,14 @@ export default function ContactPage() {
                   </li>
                   {socialProfiles.map((s) => (
                     <li key={s.name}>
-                      <a href={s.href} target="_blank" rel="noopener noreferrer" className="flex items-start gap-4 hover:text-[#007f8b]">
-                        <s.icon className="mt-1 h-5 w-5 shrink-0 text-[#00A7B7]" />
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Follow Reading Resolved on ${s.name} (opens in a new tab)`}
+                        className="flex items-start gap-4 hover:text-[#007f8b]"
+                      >
+                        <s.icon className="mt-1 h-5 w-5 shrink-0 text-[#00A7B7]" aria-hidden="true" />
                         <span>
                           <span className="block text-sm font-semibold text-[#4a5a5e]">{s.name}</span>
                           <span className="text-lg font-bold">Follow Reading Resolved</span>
