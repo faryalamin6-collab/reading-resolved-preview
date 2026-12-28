@@ -81,7 +81,7 @@ const programs: Program[] = [
   },
   {
     id: "dyscalculia",
-    label: "Structured Math",
+    label: "Math learning differences",
     title: "Structured Math",
     intro:
       "For children with dyscalculia or other math learning differences. Homework help on its own often doesn't reach the real gap, so we teach the foundations of number clearly and in order, with hands on materials, so ideas make sense before they are memorized.",
@@ -101,7 +101,7 @@ const programs: Program[] = [
   },
   {
     id: "academic",
-    label: "Academic Support",
+    label: "School and beyond",
     title: "Academic Support, IEP and University Admissions",
     intro:
       "Help for students with learning differences, from middle school to graduation, and guidance for their parents. We support schoolwork and the skills behind it, and Samira Raza Qureshi, our Head of Educational Consulting, guides families through IEPs, school decisions and university applications.",
@@ -144,7 +144,7 @@ const programs: Program[] = [
   },
   {
     id: "coaching",
-    label: "Life & Emotional Coaching",
+    label: "Confidence and wellbeing",
     title: "Life & Emotional Coaching",
     intro:
       "Children who find learning hard often start to doubt themselves. Our coaching helps children and teens build confidence, handle setbacks and speak up for what they need, at school and beyond.",
