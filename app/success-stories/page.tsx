@@ -55,6 +55,9 @@ export default function SuccessStoriesPage() {
         className={`${bebas.variable} ${montserrat.variable} min-h-screen bg-white font-[family-name:var(--font-rr-body)] text-[#14262b]`}
       >
         <PageHero
+          image="/images/stories-hero.jpg"
+          imageAlt="A smiling girl reading a book with her mother"
+          imagePosition="center"
           eyebrow="Success stories"
           title="Family experiences"
           accent="and student progress."
