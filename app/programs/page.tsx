@@ -10,7 +10,7 @@ import { StickyCTA } from "@/components/sticky-cta"
 export const metadata: Metadata = {
   title: "Programs | Reading Resolved",
   description:
-    "One on one literacy and dyslexia intervention, structured math, academic support with IEP and university admissions guidance, and emotional coaching. Online or in person in Mississauga.",
+    "One on one literacy and dyslexia intervention, structured math, academic support with IEP and university admissions guidance, and Life & Emotional Coaching. Online or in person in Mississauga.",
 }
 
 const overview = [
@@ -37,7 +37,7 @@ const overview = [
   },
   {
     icon: Heart,
-    title: "Emotional Coaching",
+    title: "Life & Emotional Coaching",
     text: "Confidence, resilience and the courage to speak up.",
     meta: "60 minutes",
     anchor: "#coaching",
@@ -54,6 +54,7 @@ type Program = {
   format: string[]
   link?: { href: string; text: string }
   note?: string
+  path?: { id: string; title: string; intro: string; steps: { label: string; text: string }[] }
 }
 
 const programs: Program[] = [
@@ -76,12 +77,12 @@ const programs: Program[] = [
       "Progress checked every session, with updates for you",
     ],
     format: ["45 minutes", "Online or in person", "$70 CAD a session"],
-    link: { href: "/dyslexia-tutoring-mississauga", text: "Read more about dyslexia tutoring" },
+    link: { href: "/dyslexia-tutoring-mississauga", text: "Read more about specialist dyslexia intervention" },
   },
   {
     id: "dyscalculia",
-    label: "Structured math",
-    title: "Structured Math Support",
+    label: "Structured Math",
+    title: "Structured Math",
     intro:
       "For children with dyscalculia or other math learning differences. Homework help on its own often doesn't reach the real gap, so we teach the foundations of number clearly and in order, with hands on materials, so ideas make sense before they are memorized.",
     who: [
@@ -100,28 +101,51 @@ const programs: Program[] = [
   },
   {
     id: "academic",
-    label: "Academic support",
+    label: "Academic Support",
     title: "Academic Support, IEP and University Admissions",
     intro:
-      "Help for students with learning differences, from middle school to graduation. We support schoolwork and the skills behind it, and Samira Raza-Qureshi, our Head of Educational Consulting, guides families through IEPs and university applications.",
+      "Help for students with learning differences, from middle school to graduation, and guidance for their parents. We support schoolwork and the skills behind it, and Samira Raza Qureshi, our Head of Educational Consulting, guides families through IEPs, school decisions and university applications.",
     who: [
       "Students in grades 3 to 12",
       "Students who struggle to stay organized or keep up",
       "Families who want help understanding an IEP",
-      "High school students planning for university",
+      "Parents who want to advocate for their child at school",
+      "Grade 10 to 12 students planning for university or college",
     ],
     includes: [
       "Math, writing, reading comprehension, science and test prep",
       "Study skills, organization and time management",
-      "IEP guidance: understanding the plan and asking for the right support",
-      "University admissions: program choice, essays and scholarships",
+      "IEP guidance: understanding the plan, reviewing school documents and spotting gaps in support",
+      "School decisions: course selection, school transitions, alternative programs and graduation requirements",
+      "Parent coaching: preparing for school meetings and helping at home",
+      "University and college admissions for grades 10 to 12: supplementary applications, program choice, essays and scholarships",
     ],
     format: ["45 minutes", "Online or in person", "$70 CAD a session"],
+    path: {
+      id: "admissions",
+      title: "University and college admissions, grade by grade",
+      intro:
+        "Admissions coaching is about more than picking a school. It helps students discover who they are and find the right path, so they can apply with confidence to the programs they choose. Students can join at any stage.",
+      steps: [
+        {
+          label: "Grade 10",
+          text: "Discover strengths and the careers that fit them, choose courses that keep options open, and start building the academic skills they need.",
+        },
+        {
+          label: "Grade 11",
+          text: "Explore college and university options, plan courses, extracurriculars and admission requirements, start a portfolio, and build the writing and interview skills behind strong supplementary applications.",
+        },
+        {
+          label: "Grade 12",
+          text: "Narrow down the programs that fit, get guided through every university and college application, and complete supplementary applications with support.",
+        },
+      ],
+    },
   },
   {
     id: "coaching",
-    label: "Emotional coaching",
-    title: "Emotional Coaching",
+    label: "Life & Emotional Coaching",
+    title: "Life & Emotional Coaching",
     intro:
       "Children who find learning hard often start to doubt themselves. Our coaching helps children and teens build confidence, handle setbacks and speak up for what they need, at school and beyond.",
     who: [
@@ -183,6 +207,26 @@ function ProgramSection({ p, tinted }: { p: Program; tinted: boolean }) {
             </ul>
           </div>
         </div>
+        {p.path && (
+          <div id={p.path.id} className="mt-12 scroll-mt-24">
+            <Heading as="h3" className="text-4xl md:text-5xl" tone="teal">
+              {p.path.title}
+            </Heading>
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#4a5a5e]">{p.path.intro}</p>
+            <ol className="mt-8 grid gap-4 md:grid-cols-3">
+              {p.path.steps.map((s, i) => (
+                <li
+                  key={s.label}
+                  className={`rr-reveal rounded-2xl p-6 ${tinted ? "bg-white" : "bg-[#00A7B7]/[0.06]"}`}
+                  style={{ ["--d" as string]: `${i * 90}ms` }}
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#007f8b]">{s.label}</p>
+                  <p className="mt-3 text-base leading-relaxed">{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
         <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <ul className="flex flex-wrap gap-2">
             {p.format.map((f) => (
@@ -216,25 +260,52 @@ export default function ProgramsPage() {
         className={`${bebas.variable} ${montserrat.variable} min-h-screen bg-white font-[family-name:var(--font-rr-body)] text-[#14262b]`}
       >
         <PageHero
+          image="/images/programs-hero.jpg"
+          imageAlt="Children cheering with their teacher in a bright classroom"
+          imagePosition="center top"
           eyebrow="Our programs"
-          title="Support for every stage of learning."
+          title="Specialist support for dyslexia and learning differences."
           accent="More than tutoring."
-          text="Specialist literacy intervention is at the heart of what we do, with math, academic support and coaching around it. Every program is one on one, online or in person in Mississauga."
+          text="Literacy and dyslexia intervention is at the heart of what we do, with structured math beside it. We also offer academic support, IEP and university admissions guidance, and coaching. Every program is one on one."
         />
 
         <section className="bg-white pb-20">
-          <div className="mx-auto grid max-w-6xl gap-5 px-6 sm:grid-cols-2 lg:grid-cols-4">
-            {overview.map((o) => (
+          <p className="mx-auto max-w-6xl px-6 pb-8 text-center text-base font-semibold text-[#4a5a5e]">
+            Based in Mississauga · In person at select locations and online worldwide.
+          </p>
+          <div className="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-2">
+            {overview.slice(0, 2).map((o) => (
               <a
                 key={o.title}
                 href={o.anchor}
-                className="group flex flex-col rounded-3xl bg-white p-7 shadow-lg shadow-[#14262b]/[0.06] ring-1 ring-[#14262b]/[0.06] transition hover:-translate-y-1 hover:shadow-xl"
+                className="group flex flex-col rounded-3xl bg-[#00A7B7] p-8 text-white shadow-lg shadow-[#14262b]/[0.06] transition hover:-translate-y-1 hover:shadow-xl"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#00A7B7]/10 text-[#00A7B7]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-white">
+                  <o.icon className="h-6 w-6" />
+                </span>
+                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.15em] text-white/80">{o.meta}</p>
+                <Heading as="h3" tone="white" className="mt-2 text-4xl">{o.title}</Heading>
+                <p className="mt-2 flex-1 text-lg leading-relaxed text-white/90">{o.text}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-base font-bold text-white">
+                  See details
+                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                </span>
+              </a>
+            ))}
+          </div>
+          <Heading as="h3" className="mx-auto mt-14 max-w-6xl px-6 text-center text-3xl">We also offer</Heading>
+          <div className="mx-auto mt-6 grid max-w-4xl gap-4 px-6 sm:grid-cols-2">
+            {overview.slice(2).map((o) => (
+              <a
+                key={o.title}
+                href={o.anchor}
+                className="group flex flex-col rounded-3xl bg-[#00A7B7]/[0.06] p-6 transition hover:bg-[#00A7B7]/[0.1]"
+              >
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#00A7B7]">
                   <o.icon className="h-6 w-6" />
                 </span>
                 <p className="mt-5 text-xs font-semibold uppercase tracking-[0.15em] text-[#007f8b]">{o.meta}</p>
-                <Heading as="h3" className="mt-2 text-3xl">{o.title}</Heading>
+                <Heading as="h3" className="mt-2 text-2xl">{o.title}</Heading>
                 <p className="mt-2 flex-1 text-base leading-relaxed text-[#4a5a5e]">{o.text}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-base font-bold text-[#007f8b]">
                   See details
