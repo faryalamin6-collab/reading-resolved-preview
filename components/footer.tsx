@@ -40,10 +40,10 @@ export function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Reading Resolved on ${s.name}`}
+                    aria-label={`Reading Resolved on ${s.name} (opens in a new tab)`}
                     className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white"
                   >
-                    <s.icon className="h-4 w-4" />
+                    <s.icon className="h-4 w-4" aria-hidden="true" />
                   </a>
                 ))}
               </div>
