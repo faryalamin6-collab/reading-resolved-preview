@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Check, Clock, MapPin, Star, UserRound, Wallet } from "lucide-react"
 import { bebas, montserrat } from "@/components/home-fonts"
@@ -40,10 +41,14 @@ const comparison = [
 const approaches = [
   {
     title: "Orton Gillingham",
+    image: "/images/about-story-real.jpg",
+    alt: "Sandpaper letters with the same letters shaped in pipe cleaners and play dough",
     text: "A structured way of teaching reading and spelling, step by step. Children see, hear, say and write each sound and pattern, and every lesson builds on what they already know.",
   },
   {
     title: "Structured Word Inquiry",
+    image: "/images/gallery-5.jpg",
+    alt: "Word families written on a whiteboard during a session",
     text: "Children learn why words are spelled the way they are, through meaning, word parts and word history. Spelling starts to make sense instead of feeling like memory work.",
   },
 ]
@@ -59,15 +64,15 @@ const session = [
 const details = [
   { icon: Clock, title: "45 minute sessions", text: "Usually two a week, one on one." },
   { icon: UserRound, title: "Same specialist", text: "Your child works with one specialist who knows them well." },
-  { icon: MapPin, title: "Online or in person", text: "In person in Mississauga, or online from home." },
+  { icon: MapPin, title: "Online or in person", text: "Based in Mississauga · In person at select locations and online worldwide." },
   { icon: Wallet, title: "$70 CAD a session", text: "No registration, material or assessment fees." },
 ]
 
 const people = [
-  ["Sakina Khan", "Founder"],
-  ["Tracey Bowes", "Lead Structured Literacy Specialist"],
-  ["Shireen Saamir", "Director of Structured Learning"],
-  ["Samira Raza-Qureshi", "Head of Educational Consulting"],
+  ["Sakina Khan", "Founder", "/images/sakina-studio.jpg"],
+  ["Tracey Bowes", "Lead Structured Literacy Specialist", "/images/team-tracey-photo.jpg"],
+  ["Shireen Saamir", "Director of Structured Learning", "/images/team-shireen-photo.jpg"],
+  ["Samira Raza Qureshi", "Head of Educational Consulting", "/images/team-samira-photo.jpg"],
 ]
 
 export default function DyslexiaTutoringMississaugaPage() {
@@ -77,15 +82,18 @@ export default function DyslexiaTutoringMississaugaPage() {
         className={`${bebas.variable} ${montserrat.variable} bg-white font-[family-name:var(--font-rr-body)] text-[#14262b]`}
       >
         <PageHero
-          eyebrow="Mississauga · Oakville · Brampton · Online"
-          title="Dyslexia tutoring in Mississauga."
+          image="/images/dyslexia-hero.jpg"
+          imageAlt="A mother and daughter reading a picture book together"
+          imagePosition="center top"
+          eyebrow="Dyslexia tutoring in Mississauga"
+          title="Specialist dyslexia intervention."
           accent="Reading support for children who learn differently."
-          text="One on one literacy intervention for reading, spelling and writing, using Orton Gillingham and Structured Word Inquiry. For children from age 5, online or in person."
+          text="One on one dyslexia tutoring and literacy intervention for reading, spelling and writing, using Orton Gillingham and Structured Word Inquiry. For children from age 5, online or in person."
         />
         <TrustStrip />
 
         {/* Signs parents notice */}
-        <section className="bg-white py-20 lg:py-24">
+        <section className="overflow-hidden bg-white py-20 lg:py-24">
           <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:items-center">
             <div>
               <Eyebrow>Is this your child?</Eyebrow>
@@ -95,14 +103,31 @@ export default function DyslexiaTutoringMississaugaPage() {
                 reading or spelling feels harder for them than it should, we can
                 help you work out why.
               </p>
+              <figure data-from="up" className="rr-reveal mt-8">
+                <Image
+                  src="/images/gallery-4.jpg"
+                  alt="A picture word book with short words matched to pictures"
+                  width={1000}
+                  height={750}
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="w-full rounded-3xl shadow-xl shadow-[#14262b]/10"
+                />
+                <figcaption className="mt-2 text-sm text-[#4a5a5e]">
+                  From one of our sessions: matching short words to pictures.
+                </figcaption>
+              </figure>
             </div>
-            <ul className="flex flex-col gap-3">
-              {signs.map((s) => (
-                <li key={s} className="flex items-start gap-4 rounded-2xl bg-[#00A7B7]/[0.06] p-5">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#00A7B7] text-white">
-                    <Check className="h-4 w-4" />
+            <ul className="flex flex-col gap-2">
+              {signs.map((s, i) => (
+                <li
+                  key={s}
+                  className="rr-reveal flex items-center gap-3 rounded-xl bg-[#00A7B7]/[0.06] px-3 py-2.5"
+                  style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties}
+                >
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#00A7B7] text-white">
+                    <Check className="h-3 w-3" strokeWidth={3} />
                   </span>
-                  <span className="text-base font-medium leading-relaxed">{s}</span>
+                  <span className="text-sm font-medium leading-snug sm:text-base">{s}</span>
                 </li>
               ))}
             </ul>
@@ -167,45 +192,96 @@ export default function DyslexiaTutoringMississaugaPage() {
               {approaches.map((a) => (
                 <div
                   key={a.title}
-                  className="rounded-3xl bg-white p-8 shadow-lg shadow-[#14262b]/[0.06] ring-1 ring-[#14262b]/[0.06]"
+                  data-from="up"
+                  className="rr-reveal overflow-hidden rounded-3xl bg-white shadow-lg shadow-[#14262b]/[0.06] ring-1 ring-[#14262b]/[0.06]"
                 >
-                  <Heading as="h3" className="text-4xl text-[#00A7B7]">
-                    {a.title}
-                  </Heading>
-                  <p className="mt-3 text-base leading-relaxed text-[#4a5a5e]">{a.text}</p>
+                  <Image
+                    src={a.image}
+                    alt={a.alt}
+                    width={1000}
+                    height={750}
+                    sizes="(min-width: 768px) 540px, 100vw"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                  <div className="p-7">
+                    <Heading as="h3" tone="teal" className="text-4xl">
+                      {a.title}
+                    </Heading>
+                    <p className="mt-3 text-base leading-relaxed text-[#4a5a5e]">{a.text}</p>
+                  </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-16 grid gap-10 lg:grid-cols-2 lg:items-start">
+            <div className="mt-16 grid gap-10 lg:grid-cols-2 lg:items-center">
               <div>
                 <Heading as="h3" className="text-4xl">What a session looks like</Heading>
                 <p className="mt-3 text-base leading-relaxed text-[#4a5a5e]">
                   Every session is planned around your child. A typical lesson
                   moves through these steps.
                 </p>
-                <ol className="mt-6 flex flex-col gap-3">
+                <ol className="mt-6 flex flex-col gap-2">
                   {session.map((s, i) => (
-                    <li key={s} className="flex items-start gap-4">
+                    <li
+                      key={s}
+                      className="rr-reveal flex items-center gap-4 rounded-xl bg-[#00A7B7]/[0.06] px-4 py-3"
+                      style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties}
+                    >
                       <span className="font-[family-name:var(--font-rr-heading)] text-3xl leading-none text-[#00A7B7]">
                         {i + 1}
                       </span>
-                      <span className="text-base leading-relaxed">{s}</span>
+                      <span className="text-sm leading-snug sm:text-base">{s}</span>
                     </li>
                   ))}
                 </ol>
               </div>
-              <div className="rounded-3xl bg-[#00A7B7]/[0.06] p-8">
-                <Heading as="h3" className="text-4xl">How you see progress</Heading>
-                <p className="mt-3 text-base leading-relaxed text-[#4a5a5e]">
-                  We check what your child has mastered in every session and
-                  adjust the plan as we go. You get regular updates in the way
-                  that suits you: written reports, session notes or a call.
-                </p>
-                <p className="mt-4 text-base leading-relaxed text-[#4a5a5e]">
-                  Have a psychoeducational assessment? We read it before
-                  sessions begin and explain the recommendations in plain
-                  language. We can also talk with your child&rsquo;s school.
+              <figure data-from="up" className="rr-reveal mx-auto w-full max-w-md">
+                <Image
+                  src="/images/gallery-1.jpg"
+                  alt="Magnetic letters beside a child's handwriting practice"
+                  width={825}
+                  height={1100}
+                  sizes="(min-width: 1024px) 448px, 100vw"
+                  className="w-full rounded-3xl shadow-xl shadow-[#14262b]/10"
+                />
+                <figcaption className="mt-2 text-center text-sm text-[#4a5a5e]">
+                  Seeing, saying and writing each letter.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        {/* How you see progress */}
+        <section className="bg-[#00A7B7]/[0.06] py-20 lg:py-24">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-[0.8fr_1.2fr]">
+            <figure data-from="up" className="rr-reveal order-last mx-auto w-full max-w-sm lg:order-first">
+              <Image
+                src="/images/gallery-7.jpg"
+                alt="A notebook page joining two words to make compound words"
+                width={688}
+                height={1000}
+                sizes="(min-width: 1024px) 384px, 100vw"
+                className="w-full rounded-3xl shadow-xl shadow-[#14262b]/10"
+              />
+            </figure>
+            <div>
+              <Eyebrow>Clear updates</Eyebrow>
+              <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">How you see progress</Heading>
+              <p className="mt-4 text-lg leading-relaxed text-[#4a5a5e]">
+                We check what your child has mastered in every session and
+                adjust the plan as we go.
+              </p>
+              <p className="mt-4 text-lg leading-relaxed text-[#4a5a5e]">
+                You get regular updates in the way that suits you: written
+                reports, session notes or a call.
+              </p>
+              <div className="mt-6 rounded-2xl bg-white p-6">
+                <p className="text-base font-semibold text-[#14262b]">Have a psychoeducational assessment?</p>
+                <p className="mt-2 text-base leading-relaxed text-[#4a5a5e]">
+                  We read it before sessions begin and explain the
+                  recommendations in plain language. We can also talk with
+                  your child&rsquo;s school.
                 </p>
               </div>
             </div>
@@ -287,10 +363,23 @@ export default function DyslexiaTutoringMississaugaPage() {
               </Link>
             </div>
             <ul className="grid gap-4 sm:grid-cols-2">
-              {people.map(([name, role]) => (
-                <li key={name} className="rounded-3xl bg-white p-6">
-                  <p className="text-lg font-bold">{name}</p>
-                  <p className="mt-1 text-base font-semibold text-[#007f8b]">{role}</p>
+              {people.map(([name, role, photo], i) => (
+                <li
+                  key={name}
+                  className="rr-reveal flex items-center gap-4 rounded-3xl bg-white p-5"
+                  style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties}
+                >
+                  <Image
+                    src={photo}
+                    alt={name}
+                    width={160}
+                    height={160}
+                    className="h-20 w-20 shrink-0 rounded-full object-cover object-top"
+                  />
+                  <div>
+                    <p className="text-lg font-bold">{name}</p>
+                    <p className="mt-1 text-sm font-semibold text-[#007f8b]">{role}</p>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -301,8 +390,7 @@ export default function DyslexiaTutoringMississaugaPage() {
 
         <section className="bg-white pb-4">
           <p className="mx-auto max-w-3xl px-6 text-center text-base leading-relaxed text-[#4a5a5e]">
-            We see families in person in Mississauga, Oakville, Brampton, Milton
-            and across the GTA, and online wherever you are.
+            Based in Mississauga &middot; In person at select locations and online worldwide.
           </p>
         </section>
 
