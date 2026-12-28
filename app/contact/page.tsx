@@ -136,7 +136,7 @@ export default function ContactPage() {
           <div className="mx-auto grid max-w-6xl gap-8 px-6 lg:grid-cols-[1.4fr_1fr]">
             {/* Form */}
             <div className="rounded-[2rem] bg-white p-7 shadow-sm sm:p-10">
-              <Heading as="h2" className="text-4xl md:text-5xl">
+              <Heading as="h2" tone="teal" className="text-4xl md:text-5xl">
                 Send us a message
               </Heading>
               <p className="mt-3 text-base leading-relaxed text-[#4a5a5e]">
@@ -373,7 +373,7 @@ export default function ContactPage() {
         {/* Closing */}
         <section className="bg-white py-16 lg:py-20">
           <div className="mx-auto max-w-3xl px-6 text-center">
-            <Heading className="text-4xl md:text-5xl">Have a quick question first?</Heading>
+            <Heading tone="teal" className="text-4xl md:text-5xl">Have a quick question first?</Heading>
             <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-[#4a5a5e]">
               Our answers for parents cover sessions, fees and how we track progress.
             </p>
