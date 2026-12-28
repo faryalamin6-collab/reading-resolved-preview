@@ -144,6 +144,10 @@ html.rr-js :is(.rr-reveal, .rr-auto):not(.rr-done) {
 html.rr-js .rr-img:not(.rr-done) {
   transform: translate3d(0, 18px, 0) scale(1.04);
 }
+/* Tiles that rise a little further, so the slide up is easy to see */
+html.rr-js .rr-rise:not(.rr-done) {
+  transform: translate3d(0, 44px, 0);
+}
 html.rr-js :is(.rr-reveal, .rr-auto).rr-in:not(.rr-done) {
   opacity: 1;
   transform: none;
