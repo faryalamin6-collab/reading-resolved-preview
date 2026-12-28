@@ -46,6 +46,10 @@ export function BookCalendly() {
     setLink(url.toString())
     url.searchParams.set("hide_gdpr_banner", "1")
     window.Calendly.initInlineWidget({ url: url.toString(), parentElement: el, resize: true })
+    // Once the calendar's own page has loaded, take the loading card away
+    // even if Calendly's size message is late
+    const frame = el.querySelector("iframe")
+    frame?.addEventListener("load", () => window.setTimeout(() => setLoaded(true), 800), { once: true })
   }
 
   // If the calendar has not drawn after about 10 seconds, offer a plain link
@@ -93,7 +97,7 @@ export function BookCalendly() {
           style={height ? { height } : { height: 720 }}
         />
         {!loaded && (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-start gap-4 rounded-[2rem] bg-[#00A7B7]/[0.05] px-6 pt-24 text-center sm:mx-0">
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-start gap-4 rounded-[2rem] bg-white px-6 pt-24 text-center ring-1 ring-[#14262b]/[0.06]">
             <span
               className="h-10 w-10 animate-spin rounded-full border-4 border-[#00A7B7]/20 border-t-[#00A7B7] motion-reduce:animate-none"
               aria-hidden="true"
