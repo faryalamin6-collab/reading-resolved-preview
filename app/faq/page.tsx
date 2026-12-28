@@ -37,6 +37,9 @@ export default function FaqPage() {
         className={`${bebas.variable} ${montserrat.variable} bg-white font-[family-name:var(--font-rr-body)] text-[#14262b]`}
       >
         <PageHero
+          image="/images/faq-hero.jpg"
+          imageAlt="A smiling girl holding a book by a sunny classroom window"
+          imagePosition="center"
           eyebrow="Answers for parents"
           title="Frequently asked"
           accent="questions."
