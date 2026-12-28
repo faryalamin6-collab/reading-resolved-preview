@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { socialProfiles } from "@/lib/social"
 import { bebas, montserrat } from "@/components/home-fonts"
 import { BookButton, Eyebrow, Heading } from "@/components/home-ui"
 import Image from "next/image"
@@ -98,8 +99,9 @@ export default function ContactPage() {
       >
         {/* Hero */}
         <section className="bg-white">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-14 pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:pb-20 lg:pt-14">
-            <div className="text-center lg:text-left">
+          <div className="mx-auto grid max-w-6xl gap-8 px-6 pb-14 pt-10 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_auto] lg:gap-x-14 lg:gap-y-6 lg:pb-20 lg:pt-14">
+            {/* On phones the photo sits right under the heading */}
+            <div className="text-center lg:self-end lg:text-left">
               <p className="rr-reveal mx-auto w-fit rounded-full bg-[#00A7B7]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#007f8b] lg:mx-0">
                 Contact us
               </p>
@@ -107,13 +109,8 @@ export default function ContactPage() {
                 Talk to us about{" "}
                 <span className="text-[#00A7B7]">your child&rsquo;s learning.</span>
               </Heading>
-              <p className="rr-reveal rr-d2 mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#4a5a5e] sm:text-lg lg:mx-0">
-                Book a free consultation, send us a message or give us a call.
-                There are no wrong questions, and you don&rsquo;t need a diagnosis
-                to reach out.
-              </p>
             </div>
-            <div className="rr-reveal rr-img rr-d2 mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] shadow-xl shadow-[#14262b]/10 lg:max-w-none">
+            <div className="rr-reveal rr-img rr-d2 mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] shadow-xl shadow-[#14262b]/10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-center">
               <Image
                 src="/images/contact-photo.jpg"
                 alt="A smiling parent on a phone call at home"
@@ -124,6 +121,13 @@ export default function ContactPage() {
                 className="aspect-[4/5] w-full object-cover"
                 style={{ objectPosition: "right center" }}
               />
+            </div>
+            <div className="text-center lg:col-start-1 lg:row-start-2 lg:self-start lg:text-left">
+              <p className="rr-reveal rr-d2 mx-auto max-w-xl text-base leading-relaxed text-[#4a5a5e] sm:text-lg lg:mx-0">
+                Book a free consultation, send us a message or give us a call.
+                There are no wrong questions, and you don&rsquo;t need a diagnosis
+                to reach out.
+              </p>
             </div>
           </div>
         </section>
@@ -318,6 +322,17 @@ export default function ContactPage() {
                       </span>
                     </a>
                   </li>
+                  {socialProfiles.map((s) => (
+                    <li key={s.name}>
+                      <a href={s.href} target="_blank" rel="noopener noreferrer" className="flex items-start gap-4 hover:text-[#007f8b]">
+                        <s.icon className="mt-1 h-5 w-5 shrink-0 text-[#00A7B7]" />
+                        <span>
+                          <span className="block text-sm font-semibold text-[#4a5a5e]">{s.name}</span>
+                          <span className="text-lg font-bold">Follow Reading Resolved</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
                   <li className="flex items-start gap-4">
                     <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#00A7B7]" />
                     <span>
