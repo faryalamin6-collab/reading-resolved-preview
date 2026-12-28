@@ -24,7 +24,7 @@ const localBusinessSchema = {
   "@type": "LocalBusiness",
   name: "Reading Resolved",
   description:
-    "Specialist dyslexia tutoring using the Orton-Gillingham Approach and Structured Word Inquiry. Serving Mississauga, Oakville, Brampton and across Ontario online and in person.",
+    "Specialist dyslexia tutoring using the Orton-Gillingham Approach and Structured Word Inquiry. Serving Mississauga and across Ontario online and in person.",
   url: "https://www.readingresolved.com",
   telephone: "+16476325801",
   address: {
@@ -33,7 +33,7 @@ const localBusinessSchema = {
     addressRegion: "ON",
     addressCountry: "CA",
   },
-  areaServed: ["Mississauga", "Oakville", "Brampton", "Milton", "Ontario"],
+  areaServed: ["Mississauga", "Ontario"],
   serviceType: [
     "Dyslexia Tutoring",
     "Orton-Gillingham Instruction",
