@@ -18,21 +18,26 @@ export const CONVERSION_BOOKING_CLICK = "bEhLCO74pcEdEJW2idMB" // "RR Booking bu
 export const CONVERSION_CONTACT_FORM = "vjftCKHeocEdEJW2idMB" // "RR Contact form sent"
 export const CONVERSION_CONTACT_FORM_OLD = "FGgKCOaXsJsYEJW2idMB" // earlier contact form action
 
-// Not created in Google Ads yet. Paste each label in once the conversion
-// action exists; until then these conversions are skipped.
-export const BOOKING_COMPLETED_LABEL = "" // "Booking completed" (Calendly booking confirmed)
-export const PHONE_TAP_LABEL = "" // "Phone tap"
+export const BOOKING_COMPLETED_LABEL = "VXHFCPfB-dYdEJW2idMB" // "Booking completed" (Calendly booking confirmed)
+export const PHONE_TAP_LABEL = "aoQnCPrB-dYdEJW2idMB" // "Phone tap"
+
+// True only on the live site, so visits to test copies never count.
+export function isLiveSite() {
+  return typeof window !== "undefined" && /^(www\.)?readingresolved\.com$/.test(window.location.hostname)
+}
 
 export function adsConversion(label: string) {
-  if (!label) return
+  if (!label || !isLiveSite()) return
   window.gtag?.("event", "conversion", { send_to: `${GOOGLE_ADS_ID}/${label}` })
 }
 
 export function pushEvent(data: Record<string, unknown>) {
+  if (!isLiveSite()) return
   window.dataLayer = window.dataLayer || []
   window.dataLayer.push(data)
 }
 
 export function metaEvent(name: string) {
+  if (!isLiveSite()) return
   window.fbq?.("track", name)
 }
