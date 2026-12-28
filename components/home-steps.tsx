@@ -30,17 +30,18 @@ export function HomeSteps() {
             A free 30 minute call. Clarity, not pressure.
           </p>
         </div>
-        <ol className="mt-14 grid gap-6 md:grid-cols-3">
+        <ol className="mt-10 grid gap-4 md:mt-14 md:grid-cols-3 md:gap-6">
           {steps.map((s, i) => (
-            <li key={s.title} className="rr-lift relative rounded-3xl bg-[#00A7B7]/[0.06] p-8">
-              <span className="font-[family-name:var(--font-rr-heading)] text-6xl text-[#00A7B7]/30">
-                {i + 1}
-              </span>
-              <div className="mt-2 flex h-12 w-12 items-center justify-center rounded-full bg-[#00A7B7] text-white">
-                <s.icon className="h-6 w-6" />
+            <li key={s.title} className="rr-lift relative flex items-center gap-5 rounded-3xl bg-[#00A7B7]/[0.06] p-5 md:flex-col md:items-start md:p-8">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#00A7B7] text-white">
+                <s.icon className="h-8 w-8" />
               </div>
-              <Heading as="h3" className="mt-5 text-3xl">{s.title}</Heading>
-              <p className="mt-2 text-base leading-relaxed text-[#4a5a5e]">{s.text}</p>
+              <div>
+                <Heading as="h3" className="text-3xl">
+                  <span className="text-[#00A7B7]">{i + 1}.</span> {s.title}
+                </Heading>
+                <p className="mt-2 text-base leading-relaxed text-[#4a5a5e]">{s.text}</p>
+              </div>
             </li>
           ))}
         </ol>

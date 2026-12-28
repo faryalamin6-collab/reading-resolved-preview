@@ -6,7 +6,7 @@ export function HomeClosing() {
     <section className="bg-white pb-24 pt-8">
       <div className="mx-auto max-w-5xl px-6">
         <div className="rounded-[2.5rem] bg-[#00A7B7]/[0.08] px-5 py-14 text-center sm:px-8 sm:py-16 md:px-16">
-          <Heading className="text-5xl md:text-7xl">
+          <Heading tone="teal" className="text-5xl md:text-7xl">
             Your child&rsquo;s future doesn&rsquo;t have to look like today
           </Heading>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[#4a5a5e]">

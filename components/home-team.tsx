@@ -16,12 +16,12 @@ export function HomeTeam() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow>Who will teach your child</Eyebrow>
-          <Heading className="mt-3 text-5xl md:text-6xl">Meet our specialists</Heading>
+          <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">Meet our specialists</Heading>
         </div>
         <ul className="mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4">
           {team.map((m) => (
-            <li key={m.name} className="flex flex-col items-center text-center">
-              <div className="relative h-32 w-32 overflow-hidden rounded-full bg-white shadow-md">
+            <li key={m.name} tabIndex={0} className="group flex flex-col items-center text-center outline-none">
+              <div className="relative h-32 w-32 overflow-hidden rounded-full bg-white shadow-md transition-transform duration-300 ease-out group-hover:scale-110 group-focus:scale-110 group-active:scale-110 motion-reduce:transition-none">
                 {m.image ? (
                   <Image src={m.image} alt={m.name} fill sizes="128px" className="object-cover" />
                 ) : (

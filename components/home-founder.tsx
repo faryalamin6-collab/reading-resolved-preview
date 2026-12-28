@@ -27,7 +27,7 @@ export function HomeFounder() {
             Sakina Khan, founder, Reading Resolved
           </figcaption>
         </figure>
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
           <Eyebrow>Meet our founder</Eyebrow>
           <div>
             <Heading tone="teal" className="text-5xl md:text-6xl">Sakina Khan</Heading>
@@ -45,11 +45,11 @@ export function HomeFounder() {
             and specialist literacy intervention. The Orton Gillingham Approach
             is at the heart of her work, enriched by Structured Word Inquiry.
           </p>
-          <blockquote className="border-l-4 border-[#00A7B7] pl-5 text-lg font-medium italic leading-relaxed text-[#14262b]">
+          <blockquote className="text-lg font-medium italic leading-relaxed text-[#14262b] lg:border-l-4 lg:border-[#00A7B7] lg:pl-5">
             &ldquo;Learning to read can change a child&rsquo;s academic journey.
             But learning to believe in themselves can change so much more.&rdquo;
           </blockquote>
-          <ul className="flex flex-wrap gap-2">
+          <ul className="flex flex-wrap justify-center gap-2 lg:justify-start">
             {credentials.map((c) => (
               <li
                 key={c}

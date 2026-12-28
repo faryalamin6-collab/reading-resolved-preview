@@ -19,12 +19,12 @@ export function HomeSigns() {
             What are you noticing in your child&apos;s learning?
           </Heading>
         </div>
-        <ul className="mt-10 grid gap-2 sm:grid-cols-2 sm:gap-3">
+        <ul data-rr-group="" className="mt-10 grid gap-2 sm:grid-cols-2 sm:gap-3">
           {signs.map((s, i) => (
             <li
               key={s}
-              className="rr-reveal relative flex items-center gap-3 overflow-hidden rounded-xl bg-[#00A7B7]/[0.06] px-3 py-2.5"
-              style={{ "--d": `${(i % 2) * 90}ms` } as React.CSSProperties}
+              className="rr-reveal rr-rise relative flex items-center gap-3 overflow-hidden rounded-xl bg-[#00A7B7]/[0.06] px-3 py-2.5"
+              style={{ "--d": `${i * 120}ms` } as React.CSSProperties}
             >
               <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#00A7B7] text-white">
                 <Check className="h-3 w-3" strokeWidth={3} />

@@ -36,13 +36,13 @@ export function HomePricing() {
           {fees.map((f) => (
             <li
               key={f.name}
-              className="flex flex-col gap-3 rounded-3xl bg-[#00A7B7]/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col items-center gap-3 rounded-3xl bg-[#00A7B7]/[0.06] p-6 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left"
             >
               <div>
                 <p className="text-lg font-bold text-[#14262b]">{f.name}</p>
                 <p className="mt-1 text-base text-[#4a5a5e]">{f.detail}</p>
               </div>
-              <div className="flex items-baseline gap-2 sm:flex-col sm:items-end sm:gap-0">
+              <div className="flex items-baseline justify-center gap-2 sm:flex-col sm:items-end sm:gap-0">
                 <span className="font-[family-name:var(--font-rr-heading)] text-4xl text-[#00A7B7]">
                   {f.price} CAD
                 </span>

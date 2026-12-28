@@ -100,6 +100,19 @@ export function RevealObserver() {
           .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
         arriving.forEach((el, i) => {
           watcher.unobserve(el)
+          // A group (like a checklist) plays all its items one after another
+          // as soon as the group reaches the screen
+          if (el.hasAttribute("data-rr-group")) {
+            el.querySelectorAll<HTMLElement>(":scope > .rr-reveal, :scope > .rr-auto").forEach((kid, k) => {
+              if (kid.classList.contains("rr-done")) return
+              const own = parseInt(getComputedStyle(kid).getPropertyValue("--d") || "", 10)
+              const d = Number.isFinite(own) ? own : k * 120
+              kid.style.setProperty("--d", `${d}ms`)
+              kid.classList.add("rr-in")
+              finish(kid, d)
+            })
+            return
+          }
           const own = parseInt(getComputedStyle(el).getPropertyValue("--d") || "", 10)
           const delay = Number.isFinite(own) ? own : Math.min(i * 90, 540)
           el.style.setProperty("--d", `${delay}ms`)
@@ -114,8 +127,14 @@ export function RevealObserver() {
     const scan = (skip = false) => {
       tagPage(skip).forEach((el) => {
         if (watched.has(el)) return
+        if (el.parentElement?.closest("[data-rr-group]")) return
         watched.add(el)
         watcher.observe(el)
+      })
+      document.querySelectorAll("main [data-rr-group]").forEach((group) => {
+        if (watched.has(group)) return
+        watched.add(group)
+        watcher.observe(group)
       })
     }
     scan(skipOnScreen)
