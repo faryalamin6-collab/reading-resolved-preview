@@ -3,6 +3,7 @@ import { DM_Sans, DM_Serif_Display } from 'next/font/google'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
 import { AnalyticsTracker } from '@/components/analytics-tracker'
+import { RevealObserver } from '@/components/rr-reveal'
 
 import './globals.css'
 
@@ -133,6 +134,7 @@ export default function RootLayout({
         </noscript>
         {/* End Google Tag Manager (noscript) */}
         <AnalyticsTracker />
+        <RevealObserver />
         <Navbar />
         {children}
         <Footer />

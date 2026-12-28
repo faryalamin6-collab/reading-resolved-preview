@@ -1,7 +1,9 @@
 import { bebas, montserrat } from "@/components/home-fonts"
 import { HomeHero } from "@/components/home-hero"
 import { HomeSigns } from "@/components/home-signs"
+import { HomeSpecialists } from "@/components/home-specialists"
 import { HomeServices } from "@/components/home-services"
+import { HomeTalk } from "@/components/home-talk"
 import { HomeReviews } from "@/components/home-reviews"
 import { HomeFounder } from "@/components/home-founder"
 import { HomeApproach } from "@/components/home-approach"
@@ -53,7 +55,9 @@ export default function Home() {
       >
         <HomeHero />
         <HomeSigns />
+        <HomeSpecialists />
         <HomeServices />
+        <HomeTalk />
         <HomeApproach />
         <HomeFounder />
         <HomeTeam />

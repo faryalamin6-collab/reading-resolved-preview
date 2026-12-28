@@ -118,3 +118,34 @@
 .animation-delay-600 {
   animation-delay: 0.6s;
 }
+
+/* Gentle lift on tiles when hovered with a mouse. Touch screens and people
+   who turn off motion see no movement. */
+.rr-lift {
+  transition: transform 300ms ease-out, box-shadow 300ms ease-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rr-lift:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 22px 40px -14px rgba(20, 38, 43, 0.22);
+  }
+}
+
+/* Scroll in motion. Items marked rr-reveal start hidden only once the page
+   script has run (html.rr-js), then fade in and rise into place when they
+   reach the screen. People who turn off motion get the fade without the rise. */
+html.rr-js .rr-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition-property: opacity, transform;
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+html.rr-js .rr-reveal.rr-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.rr-js .rr-reveal { transform: none; }
+}
