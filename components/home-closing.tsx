@@ -5,7 +5,7 @@ export function HomeClosing() {
   return (
     <section className="bg-white pb-24 pt-8">
       <div className="mx-auto max-w-5xl px-6">
-        <div className="rounded-[2.5rem] bg-[#00A7B7]/[0.08] px-8 py-16 text-center md:px-16">
+        <div className="rounded-[2.5rem] bg-[#00A7B7]/[0.08] px-5 py-14 text-center sm:px-8 sm:py-16 md:px-16">
           <Heading className="text-5xl md:text-7xl">
             Your child&rsquo;s future doesn&rsquo;t have to look like today
           </Heading>
@@ -21,7 +21,7 @@ export function HomeClosing() {
               <Phone className="h-4 w-4 text-[#00A7B7]" />
               Call or text (647) 632 5801
             </a>
-            <a href="mailto:readingresolved@gmail.com" className="flex items-center gap-2 hover:text-[#14262b]">
+            <a href="mailto:readingresolved@gmail.com" className="flex items-center gap-2 break-all hover:text-[#14262b]">
               <Mail className="h-4 w-4 text-[#00A7B7]" />
               readingresolved@gmail.com
             </a>

@@ -86,7 +86,7 @@ export function Navbar() {
               )}
             </Link>
           ))}
-          <Button asChild className="ml-4">
+          <Button asChild className="ml-4 rounded-full font-bold">
             <Link href="/student-registration">Student Registration</Link>
           </Button>
         </div>
@@ -125,11 +125,11 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Button asChild className="mt-3 w-full">
+            <Button asChild className="mt-3 w-full rounded-full font-bold">
               <Link href="/student-registration">Student Registration</Link>
             </Button>
             <SocialLinks
-              className="mt-5 flex items-center gap-4 border-t border-border pt-5"
+              className="mt-5 flex items-center gap-4"
               iconSize="h-5 w-5"
             />
           </div>

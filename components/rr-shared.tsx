@@ -27,10 +27,10 @@ export function PageHero({
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-5xl px-6 pb-14 pt-10 text-center lg:pb-20 lg:pt-16">
-        <p className="mx-auto w-fit rounded-full bg-[#00A7B7]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#007f8b]">
+        <p className="rr-reveal mx-auto w-fit rounded-full bg-[#00A7B7]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#007f8b]">
           {eyebrow}
         </p>
-        <Heading as="h1" className="mt-6 text-[2.5rem] sm:text-6xl md:text-7xl">
+        <Heading as="h1" className="rr-reveal rr-d1 mt-6 text-[2.5rem] sm:text-6xl md:text-7xl">
           {title}
           {accent && (
             <>
@@ -39,11 +39,11 @@ export function PageHero({
             </>
           )}
         </Heading>
-        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#4a5a5e] sm:text-lg">
+        <p className="rr-reveal rr-d2 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#4a5a5e] sm:text-lg">
           {text}
         </p>
         {children ?? (
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="rr-reveal rr-d3 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <BookButton />
             <MessageButton />
           </div>
@@ -68,7 +68,7 @@ export function PhotoBand({
     <div className="mx-auto max-w-6xl px-6 pb-14 lg:pb-20">
       <div
         data-from="up"
-        className="rr-reveal overflow-hidden rounded-[2rem] shadow-xl shadow-[#14262b]/10"
+        className="rr-reveal rr-img rr-d3 overflow-hidden rounded-[2rem] shadow-xl shadow-[#14262b]/10"
       >
         <Image
           src={src}

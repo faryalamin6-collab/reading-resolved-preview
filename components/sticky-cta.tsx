@@ -37,7 +37,7 @@ export function StickyCTA() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 translate-y-0 pb-[env(safe-area-inset-bottom)] transition-transform duration-300">
-      <div className="border-t border-border/60 bg-background/95 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur supports-[backdrop-filter]:bg-background/85">
+      <div className="bg-white/95 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur supports-[backdrop-filter]:bg-white/85">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="hidden items-center gap-3 sm:flex">
             <div className="h-2 w-2 animate-pulse rounded-full bg-primary" />
@@ -46,7 +46,7 @@ export function StickyCTA() {
             </p>
           </div>
           <div className="flex flex-1 items-center justify-center gap-2 sm:flex-none sm:justify-end sm:gap-3">
-            <Button asChild size="sm" className="flex-1 shadow-lg shadow-primary/20 sm:flex-none">
+            <Button asChild size="sm" className="flex-1 rounded-full font-bold shadow-lg shadow-primary/20 sm:flex-none">
               <a
                 href="/book"
               >
@@ -54,7 +54,7 @@ export function StickyCTA() {
                 <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
               </a>
             </Button>
-            <Button asChild size="sm" variant="outline" className="hidden border-primary text-primary hover:bg-primary/5 sm:inline-flex">
+            <Button asChild size="sm" variant="outline" className="hidden rounded-full border-2 border-primary font-bold text-primary hover:bg-primary/5 sm:inline-flex">
               <Link href="/contact">
                 Send Us a Message
               </Link>

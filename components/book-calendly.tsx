@@ -20,7 +20,7 @@ const PASS_THROUGH = [
 declare global {
   interface Window {
     Calendly?: {
-      initInlineWidget: (options: { url: string; parentElement: HTMLElement }) => void
+      initInlineWidget: (options: { url: string; parentElement: HTMLElement; resize?: boolean }) => void
     }
   }
 }
@@ -40,7 +40,8 @@ export function BookCalendly() {
       const value = params.get(key)
       if (value) url.searchParams.set(key, value)
     }
-    window.Calendly.initInlineWidget({ url: url.toString(), parentElement: el })
+    url.searchParams.set("hide_gdpr_banner", "1")
+    window.Calendly.initInlineWidget({ url: url.toString(), parentElement: el, resize: true })
   }
 
   // Calendly reports how tall its content is, so the box grows to fit and
@@ -59,7 +60,7 @@ export function BookCalendly() {
       }
       if (data?.event === "calendly.page_height" && data.payload?.height) {
         const h = parseInt(data.payload.height, 10)
-        if (h >= 500) setHeight(h)
+        if (h >= 400) setHeight(h)
       }
     }
     window.addEventListener("message", onMessage)
@@ -74,7 +75,7 @@ export function BookCalendly() {
         </p>
         <div
           ref={box}
-          className="relative h-[1150px] w-full min-w-[320px] sm:h-[1050px] lg:h-[760px]"
+          className="relative h-[720px] w-full min-w-[320px]"
           style={height ? { height } : undefined}
         />
       </div>

@@ -13,27 +13,27 @@ export function HomeHero() {
     <section className="bg-white">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 pb-14 pt-6 lg:grid-cols-2 lg:gap-16 lg:py-20">
         <div className="flex flex-col gap-5 sm:gap-6">
-          <p className="w-fit rounded-full bg-[#00A7B7]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#007f8b]">
+          <p className="rr-reveal w-fit rounded-full bg-[#00A7B7]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#007f8b]">
             Expert literacy intervention
           </p>
-          <Heading as="h1" className="text-[2.25rem] sm:text-6xl md:text-7xl lg:text-7xl">
+          <Heading as="h1" className="rr-reveal rr-d1 text-[2.25rem] sm:text-6xl md:text-7xl lg:text-7xl">
             When learning is a struggle,{" "}
             <span className="text-[#00A7B7]">the right support makes a difference.</span>
           </Heading>
-          <p className="max-w-xl text-base leading-relaxed text-[#4a5a5e] sm:text-lg">
+          <p className="rr-reveal rr-d2 max-w-xl text-base leading-relaxed text-[#4a5a5e] sm:text-lg">
             Individualized support in reading, spelling, writing and math, from
             experienced learning specialists.
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="rr-reveal rr-d3 flex flex-col gap-3 sm:flex-row">
             <BookButton />
             <MessageButton />
           </div>
-          <p className="text-base text-[#4a5a5e]">
+          <p className="rr-reveal rr-d4 text-base text-[#4a5a5e]">
             Based in Mississauga &middot; In person at select locations and online worldwide.
           </p>
         </div>
 
-        <div className="relative">
+        <div className="rr-reveal rr-img rr-d2 relative">
           <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-2xl shadow-[#14262b]/10">
             <Image
               src="/images/home-hero-pexels.jpg"

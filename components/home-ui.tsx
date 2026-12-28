@@ -35,7 +35,7 @@ export function BookButton({ className = "" }: { className?: string }) {
   return (
     <a
       href="/book"
-      className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#00A7B7] px-7 py-4 text-base font-bold text-white shadow-lg shadow-[#00A7B7]/25 transition hover:bg-[#008f9d] ${className}`}
+      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#00A7B7] px-6 py-4 text-base font-bold sm:px-7 text-white shadow-lg shadow-[#00A7B7]/25 transition hover:bg-[#008f9d] ${className}`}
     >
       Book My Free Consultation
       <ArrowRight className="h-4 w-4" />
@@ -47,7 +47,7 @@ export function MessageButton({ className = "" }: { className?: string }) {
   return (
     <Link
       href="/contact"
-      className={`inline-flex items-center justify-center rounded-full border-2 border-[#00A7B7] px-7 py-[14px] text-base font-bold text-[#007f8b] transition hover:bg-[#00A7B7]/5 ${className}`}
+      className={`inline-flex items-center justify-center whitespace-nowrap rounded-full border-2 border-[#00A7B7] px-6 py-[14px] sm:px-7 text-base font-bold text-[#007f8b] transition hover:bg-[#00A7B7]/5 ${className}`}
     >
       Send Us a Message
     </Link>
