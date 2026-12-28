@@ -1,7 +1,7 @@
 "use client"
 
-import Script from "next/script"
 import { useEffect, useRef, useState } from "react"
+import { preconnect } from "react-dom"
 import { BOOKING_COMPLETED_LABEL, adsConversion, metaEvent, pushEvent } from "@/lib/tracking"
 
 const CALENDLY_URL =
@@ -17,15 +17,10 @@ const PASS_THROUGH = [
   "gclid",
 ]
 
-declare global {
-  interface Window {
-    Calendly?: {
-      initInlineWidget: (options: { url: string; parentElement: HTMLElement; resize?: boolean }) => void
-    }
-  }
-}
-
 export function BookCalendly() {
+  // Open the connections to Calendly as early as possible
+  preconnect("https://calendly.com")
+  preconnect("https://assets.calendly.com", { crossOrigin: "anonymous" })
   const box = useRef<HTMLDivElement>(null)
   const [height, setHeight] = useState<number | null>(null)
   const [loaded, setLoaded] = useState(false)
@@ -33,9 +28,11 @@ export function BookCalendly() {
   const [link, setLink] = useState(CALENDLY_URL)
   const booked = useRef(false)
 
+  // The calendar is placed straight away as Calendly's own inline frame, so the
+  // page no longer waits for Calendly's helper script to download first
   const start = () => {
     const el = box.current
-    if (!el || !window.Calendly) return
+    if (!el) return
     el.innerHTML = ""
     const url = new URL(CALENDLY_URL)
     const params = new URLSearchParams(window.location.search)
@@ -45,12 +42,25 @@ export function BookCalendly() {
     }
     setLink(url.toString())
     url.searchParams.set("hide_gdpr_banner", "1")
-    window.Calendly.initInlineWidget({ url: url.toString(), parentElement: el, resize: true })
+    url.searchParams.set("embed_domain", window.location.host)
+    url.searchParams.set("embed_type", "Inline")
+    const frame = document.createElement("iframe")
+    frame.src = url.toString()
+    frame.title = "Select a date and time for your free consultation"
+    frame.width = "100%"
+    frame.height = "100%"
+    frame.style.border = "0"
+    frame.style.display = "block"
     // Once the calendar's own page has loaded, take the loading card away
     // even if Calendly's size message is late
-    const frame = el.querySelector("iframe")
-    frame?.addEventListener("load", () => window.setTimeout(() => setLoaded(true), 800), { once: true })
+    frame.addEventListener("load", () => window.setTimeout(() => setLoaded(true), 800), { once: true })
+    el.appendChild(frame)
   }
+
+  useEffect(() => {
+    start()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   // If the calendar has not drawn after about 10 seconds, offer a plain link
   // to the same booking page as well
@@ -120,11 +130,6 @@ export function BookCalendly() {
           </div>
         )}
       </div>
-      <Script
-        src="https://assets.calendly.com/assets/external/widget.js"
-        strategy="afterInteractive"
-        onReady={start}
-      />
     </>
   )
 }

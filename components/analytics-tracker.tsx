@@ -62,8 +62,29 @@ export function AnalyticsTracker() {
       }
     }
 
+    // As soon as a booking button is touched, open the connection to Calendly,
+    // so the calendar on the booking page starts loading sooner
+    let warmed = false
+    function warmUp(e: PointerEvent) {
+      if (warmed) return
+      const href = (e.target as HTMLElement | null)?.closest("a")?.getAttribute("href") || ""
+      if (href.replace(/\/$/, "") !== "/book") return
+      warmed = true
+      for (const origin of ["https://calendly.com", "https://assets.calendly.com"]) {
+        const link = document.createElement("link")
+        link.rel = "preconnect"
+        link.href = origin
+        link.crossOrigin = "anonymous"
+        document.head.appendChild(link)
+      }
+    }
+
     document.addEventListener("click", handleClick)
-    return () => document.removeEventListener("click", handleClick)
+    document.addEventListener("pointerdown", warmUp, { passive: true })
+    return () => {
+      document.removeEventListener("click", handleClick)
+      document.removeEventListener("pointerdown", warmUp)
+    }
   }, [])
 
   return null
