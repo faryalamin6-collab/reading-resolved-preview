@@ -42,7 +42,7 @@ export function AboutTeam() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow>Our team</Eyebrow>
-          <Heading className="mt-3 text-5xl md:text-6xl">Meet our specialists</Heading>
+          <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">Meet our specialists</Heading>
           <p className="mt-4 text-lg leading-relaxed text-[#4a5a5e]">
             Together, our team brings more than 100 years of experience in
             education.

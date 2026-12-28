@@ -30,7 +30,7 @@ export function HomeSpecialists() {
       <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:items-center lg:gap-16">
         <div className="flex flex-col gap-5">
           <Eyebrow>Dyslexia and literacy specialists</Eyebrow>
-          <Heading className="text-5xl md:text-6xl">
+          <Heading tone="teal" className="text-5xl md:text-6xl">
             We teach the skills beneath the schoolwork
           </Heading>
           <p className="text-lg leading-relaxed text-[#4a5a5e]">

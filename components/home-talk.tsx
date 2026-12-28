@@ -9,7 +9,7 @@ export function HomeTalk() {
     <section className="bg-white pb-20 lg:pb-24">
       <div className="mx-auto max-w-5xl px-6">
         <div className="rounded-[2.5rem] bg-[#00A7B7]/[0.08] px-8 py-14 text-center md:px-16">
-          <Heading className="text-4xl md:text-5xl">Not sure what your child needs?</Heading>
+          <Heading tone="teal" className="text-4xl md:text-5xl">Not sure what your child needs?</Heading>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#4a5a5e]">
             You don&rsquo;t need a diagnosis or all the answers. If you&rsquo;d
             like to talk first, message us on WhatsApp. If you&rsquo;re ready,

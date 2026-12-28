@@ -21,7 +21,7 @@ export function AboutFounder() {
         <div className="flex flex-col gap-5">
           <Eyebrow>Meet our founder</Eyebrow>
           <div>
-            <Heading className="text-5xl md:text-6xl">Sakina Khan</Heading>
+            <Heading tone="teal" className="text-5xl md:text-6xl">Sakina Khan</Heading>
             <p className="mt-1 text-base font-semibold text-[#007f8b]">
               Educator, dyslexia interventionist and founder
             </p>

@@ -25,7 +25,7 @@ export function HomeSteps() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow>Getting started</Eyebrow>
-          <Heading className="mt-3 text-5xl md:text-6xl">Your free consultation</Heading>
+          <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">Your free consultation</Heading>
           <p className="mt-4 text-lg leading-relaxed text-[#4a5a5e]">
             A free 30 minute call. Clarity, not pressure.
           </p>

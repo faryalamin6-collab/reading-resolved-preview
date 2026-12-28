@@ -7,7 +7,7 @@ export function AboutStory() {
       <div className="mx-auto max-w-3xl px-6">
         <div className="text-center">
           <Eyebrow>A letter from Sakina</Eyebrow>
-          <Heading className="mt-3 text-5xl md:text-6xl">
+          <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">
             It began in a Montessori classroom
           </Heading>
         </div>
