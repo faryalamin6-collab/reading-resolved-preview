@@ -382,7 +382,7 @@ export default function RegisterPage() {
               {currentStep === 1 && (
                 <div className="animate-fade-in">
                   <div className="mb-8">
-                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#14262b]">
+                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#00A7B7]">
                       Student Information
                     </h2>
                     <p className="mt-1 text-muted-foreground">
@@ -479,7 +479,7 @@ export default function RegisterPage() {
               {currentStep === 2 && (
                 <div className="animate-fade-in">
                   <div className="mb-8">
-                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#14262b]">
+                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#00A7B7]">
                       Parent / Guardian Information
                     </h2>
                     <p className="mt-1 text-muted-foreground">
@@ -600,7 +600,7 @@ export default function RegisterPage() {
               {currentStep === 3 && (
                 <div className="animate-fade-in">
                   <div className="mb-8">
-                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#14262b]">
+                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#00A7B7]">
                       Home Address
                     </h2>
                     <p className="mt-1 text-muted-foreground">
@@ -693,7 +693,7 @@ export default function RegisterPage() {
               {currentStep === 4 && (
                 <div className="animate-fade-in">
                   <div className="mb-8">
-                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#14262b]">
+                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#00A7B7]">
                       Health & Learning Profile
                     </h2>
                     <p className="mt-1 text-muted-foreground">
@@ -886,7 +886,7 @@ export default function RegisterPage() {
               {currentStep === 5 && (
                 <div className="animate-fade-in">
                   <div className="mb-8">
-                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#14262b]">
+                    <h2 className="font-serif text-4xl uppercase tracking-wide text-[#00A7B7]">
                       {"Your Child's"} Story
                     </h2>
                     <p className="mt-1 text-muted-foreground">
