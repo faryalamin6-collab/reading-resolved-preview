@@ -44,7 +44,7 @@ export function HomeHero() {
               className="object-cover"
             />
           </div>
-          <div className="absolute -bottom-6 left-6 right-6 grid grid-cols-3 rounded-2xl bg-white p-5 shadow-xl shadow-[#14262b]/10">
+          <div className="absolute -bottom-6 left-4 right-4 grid grid-cols-3 gap-x-4 rounded-2xl bg-white px-3 py-5 shadow-xl shadow-[#14262b]/10 sm:left-6 sm:right-6 sm:gap-x-6 sm:px-5">
             {stats.map((s) => (
               <div key={s.label} className="text-center">
                 <div className="font-[family-name:var(--font-rr-heading)] text-4xl text-[#00A7B7]">
