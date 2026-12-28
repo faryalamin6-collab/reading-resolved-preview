@@ -29,7 +29,7 @@ export function HomeSigns() {
               <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#00A7B7] text-white">
                 <Check className="h-3 w-3" strokeWidth={3} />
               </span>
-              <span className="text-sm font-medium leading-snug text-[#14262b] sm:text-base">{s}</span>
+              <span className="text-base font-medium leading-snug text-[#14262b]">{s}</span>
             </li>
           ))}
         </ul>

@@ -20,7 +20,7 @@ export function AboutStory() {
             sizes="(min-width: 800px) 720px, 100vw"
             className="w-full rounded-[2rem] shadow-xl shadow-[#14262b]/10"
           />
-          <figcaption className="mt-3 text-center text-sm text-[#4a5a5e]">
+          <figcaption className="mt-3 text-center text-base text-[#4a5a5e]">
             From one of our sessions: building short words like mop with letter tiles.
           </figcaption>
         </figure>

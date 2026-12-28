@@ -57,7 +57,7 @@ export function AnalyticsTracker() {
           page_location: window.location.pathname,
         })
         metaEvent("Contact")
-        // Google Ads conversion: "Phone tap" (skipped until its label is filled in)
+        // Google Ads conversion: "Phone tap"
         adsConversion(PHONE_TAP_LABEL)
       }
     }

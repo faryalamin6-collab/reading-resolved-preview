@@ -16,7 +16,7 @@ export function Footer() {
                 className="h-12 w-auto"
               />
             </Link>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-2 max-w-sm text-base leading-relaxed text-muted-foreground">
               Expert literacy intervention for children and teens with dyslexia and learning differences. Serving families for over 25 years.
             </p>
             <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">

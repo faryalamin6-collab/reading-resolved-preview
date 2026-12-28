@@ -58,7 +58,7 @@ export function HomeSpecialists() {
                 <Heading as="h3" className="text-2xl">
                   {p.title}
                 </Heading>
-                <p className="mt-1 text-sm leading-snug text-[#4a5a5e]">{p.text}</p>
+                <p className="mt-1 text-base leading-snug text-[#4a5a5e]">{p.text}</p>
               </div>
             </li>
           ))}

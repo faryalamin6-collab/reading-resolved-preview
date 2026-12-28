@@ -41,7 +41,7 @@ export function AboutIntro() {
               className="object-cover"
             />
           </div>
-          <figcaption className="mt-4 text-center text-sm font-medium text-[#4a5a5e]">
+          <figcaption className="mt-4 text-center text-base font-medium text-[#4a5a5e]">
             Sakina Khan, founder
           </figcaption>
         </figure>

@@ -40,7 +40,7 @@ export function AboutGallery() {
                 sizes="(min-width: 1024px) 360px, 50vw"
                 className="w-full rounded-2xl"
               />
-              <figcaption className="mt-2 text-sm leading-snug text-[#4a5a5e]">{p.text}</figcaption>
+              <figcaption className="mt-2 text-base leading-snug text-[#4a5a5e]">{p.text}</figcaption>
             </figure>
           ))}
         </div>
