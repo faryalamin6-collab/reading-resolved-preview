@@ -22,7 +22,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "What ages do you work with?",
         answer:
-          "We work with children from age 5, and with older students and adults too. Academic support is for students in grades 3 to 12.",
+          "We work with children and teens from age 5. Academic support is for students in grades 3 to 12.",
       },
       {
         question: "What happens in the free consultation?",
