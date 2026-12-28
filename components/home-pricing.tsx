@@ -23,7 +23,7 @@ const fees = [
 
 export function HomePricing() {
   return (
-    <section className="bg-white py-20 lg:py-24">
+    <section className="bg-white pb-20 pt-2 lg:pb-24 lg:pt-4">
       <div className="mx-auto max-w-4xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow>Fees</Eyebrow>

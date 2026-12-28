@@ -19,7 +19,7 @@ const reviews = [
 
 export function HomeReviews() {
   return (
-    <section className="bg-[#00A7B7]/[0.06] py-20 lg:py-24">
+    <section className="bg-[#00A7B7]/[0.06] pb-20 pt-2 lg:pb-24 lg:pt-4">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow>Family stories</Eyebrow>

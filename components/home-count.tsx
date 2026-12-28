@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 
-// A number that counts up once, when it scrolls into view, with a short
-// teal bar that fills underneath it. People who turn off motion see the final
+// A number that counts up once, when it scrolls into view. People who turn off motion see the final
 // number straight away.
 export function CountUp({
   to,
@@ -57,12 +56,6 @@ export function CountUp({
       <span className="sr-only">
         {to.toFixed(decimals)}
         {suffix}
-      </span>
-      <span className="mt-1 h-1 w-10 overflow-hidden rounded-full bg-[#00A7B7]/15">
-        <span
-          className="block h-full rounded-full bg-[#00A7B7] transition-[width] ease-out"
-          style={{ width: started ? "100%" : "0%", transitionDuration: `${duration}ms` }}
-        />
       </span>
     </span>
   )

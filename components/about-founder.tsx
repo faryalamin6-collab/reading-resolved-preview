@@ -49,7 +49,7 @@ export function AboutFounder() {
           </blockquote>
         </div>
 
-        <aside className="flex flex-col gap-8 self-start rounded-[2rem] bg-[#00A7B7]/[0.06] p-8">
+        <aside className="flex flex-col gap-8 self-start rounded-[2rem] bg-[#00A7B7]/[0.06] p-8 lg:sticky lg:top-28">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.15em] text-[#007f8b]">
               Credentials
