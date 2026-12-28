@@ -48,7 +48,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How long is each session?",
         answer:
-          "Literacy, math and academic sessions are 45 minutes. That is long enough for focused work without tiring a child who puts a lot of effort into reading. Emotional coaching sessions are 60 minutes.",
+          "Literacy, math and academic sessions are 45 minutes. That is long enough for focused work without tiring a child who puts a lot of effort into reading. Life & Emotional Coaching sessions are 60 minutes.",
       },
       {
         question: "How many sessions a week do you recommend?",
@@ -58,7 +58,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "Do you offer online sessions?",
         answer:
-          "Yes. Sessions are available online or in person in Mississauga, so families across the GTA and further away can work with us.",
+          "Yes. We are based in Mississauga, with sessions in person at select locations and online worldwide.",
       },
       {
         question: "Will my child work with the same specialist every time?",
@@ -100,7 +100,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: "How much do sessions cost?",
         answer:
-          "Literacy and dyslexia intervention and academic support are $70 CAD per 45 minute session. Emotional coaching is $125 CAD per 60 minute session. Ask us about structured math in your consultation.",
+          "Literacy and Dyslexia Intervention and Academic Support are $70 CAD per 45 minute session. IEP Support and University Admissions are part of Academic Support, at the same rate. Life & Emotional Coaching is $125 CAD per 60 minute session. Ask us about Structured Math in your consultation.",
       },
       {
         question: "Are there any other fees?",
