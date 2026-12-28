@@ -93,7 +93,7 @@ export default function SuccessStoriesPage() {
                       <dd className="mt-1 text-base font-semibold leading-relaxed">{j.result}</dd>
                     </div>
                   </dl>
-                  <p className="mt-5 text-sm text-[#4a5a5e]">From the review by {j.source}</p>
+                  <p className="mt-5 text-base text-[#4a5a5e]">From the review by {j.source}</p>
                 </article>
               ))}
             </div>
