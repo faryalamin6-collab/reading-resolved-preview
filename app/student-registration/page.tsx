@@ -319,37 +319,42 @@ export default function RegisterPage() {
         {/* Progress Steps */}
         <section className="bg-white">
           <div className="mx-auto max-w-3xl px-6 py-6">
-            <div className="flex items-center justify-between">
+            <ol className="grid grid-cols-5">
               {steps.map((step, index) => {
                 const Icon = step.icon
                 const isActive = step.id === currentStep
                 const isComplete = step.id < currentStep
                 const isReachable = step.id <= maxStep
                 return (
-                  <div key={step.id} className="flex flex-1 items-center">
+                  <li key={step.id} className="relative flex justify-center">
+                    {index < steps.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className={`absolute left-[calc(50%+1.75rem)] right-[calc(-50%+1.75rem)] top-5 border-t-2 border-dotted sm:left-[calc(50%+2rem)] sm:right-[calc(-50%+2rem)] sm:top-6 ${
+                          step.id < currentStep ? "border-[#00A7B7]" : "border-[#14262b]/20"
+                        }`}
+                      />
+                    )}
                     <button
                       type="button"
                       onClick={() => handleStepClick(step.id)}
                       disabled={!isReachable}
-                      className={`group flex flex-col items-center gap-1.5 transition-colors ${
-                        isActive
-                          ? "text-primary"
-                          : isComplete
-                          ? "text-primary/70"
+                      aria-current={isActive ? "step" : undefined}
+                      className={`group flex flex-col items-center gap-2 transition-colors ${
+                        isActive || isComplete
+                          ? "text-[#007f8b]"
                           : isReachable
-                          ? "text-muted-foreground/50"
-                          : "text-muted-foreground/30 cursor-not-allowed"
+                          ? "text-[#4a5a5e]"
+                          : "cursor-not-allowed text-[#4a5a5e]/80"
                       }`}
                     >
                       <div
                         className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all sm:h-12 sm:w-12 ${
                           isActive
-                            ? "border-primary bg-primary text-primary-foreground shadow-md shadow-primary/20"
+                            ? "border-[#00A7B7] bg-[#00A7B7] text-white shadow-md shadow-[#00A7B7]/25"
                             : isComplete
-                            ? "border-primary bg-primary/10 text-primary"
-                            : isReachable
-                            ? "border-border bg-background text-muted-foreground/50 group-hover:border-muted-foreground"
-                            : "border-border bg-background text-muted-foreground/30"
+                            ? "border-[#00A7B7] bg-[#00A7B7]/10 text-[#007f8b]"
+                            : "border-[#14262b]/15 bg-white text-[#4a5a5e]"
                         }`}
                       >
                         {isComplete ? (
@@ -358,21 +363,14 @@ export default function RegisterPage() {
                           <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                         )}
                       </div>
-                      <span className="hidden text-xs font-medium sm:block">
+                      <span className="hidden max-w-[7.5rem] text-center text-sm font-semibold leading-tight sm:block">
                         {step.label}
                       </span>
                     </button>
-                    {index < steps.length - 1 && (
-                      <div
-                        className={`mx-1 h-0.5 flex-1 rounded-full transition-colors sm:mx-2 ${
-                          step.id < currentStep ? "bg-primary" : "bg-border"
-                        }`}
-                      />
-                    )}
-                  </div>
+                  </li>
                 )
               })}
-            </div>
+            </ol>
           </div>
         </section>
 
