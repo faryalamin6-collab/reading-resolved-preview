@@ -8,6 +8,7 @@ import {
   MapPin,
   Calendar,
   CheckCircle2,
+  MessageCircle,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -15,11 +16,13 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { bebas, montserrat } from "@/components/home-fonts"
 import { BookButton, Eyebrow, Heading } from "@/components/home-ui"
+import { PhotoBand } from "@/components/rr-shared"
 
 declare global {
   interface Window {
     dataLayer?: Record<string, unknown>[]
     gtag?: (...args: unknown[]) => void
+    fbq?: (...args: unknown[]) => void
   }
 }
 
@@ -75,6 +78,8 @@ export default function ContactPage() {
       window.gtag?.("event", "conversion", {
         send_to: "AW-442653461/vjftCKHeocEdEJW2idMB",
       })
+      // Meta pixel: contact form lead
+      window.fbq?.("track", "Lead")
 
       setSubmitted(true)
     } catch (err) {
@@ -107,6 +112,11 @@ export default function ContactPage() {
               to reach out.
             </p>
           </div>
+          <PhotoBand
+            src="/images/contact-photo.jpg"
+            alt="A smiling parent on a phone call at home"
+            position="right center"
+          />
         </section>
 
         <section className="bg-[#00A7B7]/[0.06] py-16 lg:py-20">
@@ -282,6 +292,15 @@ export default function ContactPage() {
                     </a>
                   </li>
                   <li>
+                    <a href="https://wa.me/16476325801" target="_blank" rel="noopener noreferrer" className="flex items-start gap-4 hover:text-[#007f8b]">
+                      <MessageCircle className="mt-1 h-5 w-5 shrink-0 text-[#00A7B7]" />
+                      <span>
+                        <span className="block text-sm font-semibold text-[#4a5a5e]">WhatsApp</span>
+                        <span className="text-lg font-bold">Chat with us on WhatsApp</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li>
                     <a href="mailto:readingresolved@gmail.com" className="flex items-start gap-4 hover:text-[#007f8b]">
                       <Mail className="mt-1 h-5 w-5 shrink-0 text-[#00A7B7]" />
                       <span>
@@ -294,7 +313,7 @@ export default function ContactPage() {
                     <MapPin className="mt-1 h-5 w-5 shrink-0 text-[#00A7B7]" />
                     <span>
                       <span className="block text-sm font-semibold text-[#4a5a5e]">Where we work</span>
-                      <span className="text-lg font-bold">In person in Mississauga, and online</span>
+                      <span className="text-lg font-bold">Based in Mississauga &middot; In person at select locations and online worldwide.</span>
                     </span>
                   </li>
                 </ul>
