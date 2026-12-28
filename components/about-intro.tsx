@@ -42,7 +42,7 @@ export function AboutIntro() {
             />
           </div>
           <figcaption className="mt-4 text-center text-base font-medium text-[#4a5a5e]">
-            Sakina Khan, founder
+            Sakina Khan, founder, Reading Resolved
           </figcaption>
         </figure>
       </div>

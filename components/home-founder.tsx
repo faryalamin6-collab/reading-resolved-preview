@@ -13,15 +13,20 @@ export function HomeFounder() {
   return (
     <section className="bg-white py-20 lg:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] shadow-2xl shadow-[#14262b]/10">
-          <Image
-            src="/images/sakina-studio.jpg"
-            alt="Sakina Khan, founder of Reading Resolved"
-            fill
-            sizes="(max-width: 1024px) 100vw, 40vw"
-            className="object-cover"
-          />
-        </div>
+        <figure className="mx-auto w-full max-w-sm">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] shadow-2xl shadow-[#14262b]/10">
+            <Image
+              src="/images/sakina-studio.jpg"
+              alt="Sakina Khan, founder of Reading Resolved"
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="mt-4 text-center text-base font-medium text-[#4a5a5e]">
+            Sakina Khan, founder, Reading Resolved
+          </figcaption>
+        </figure>
         <div className="flex flex-col gap-5">
           <Eyebrow>Meet our founder</Eyebrow>
           <div>
