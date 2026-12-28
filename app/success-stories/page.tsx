@@ -70,7 +70,7 @@ export default function SuccessStoriesPage() {
           <div className="mx-auto max-w-6xl px-6">
             <div className="mx-auto max-w-2xl text-center">
               <Eyebrow>Progress over time</Eyebrow>
-              <Heading className="mt-3 text-5xl md:text-6xl">Three journeys</Heading>
+              <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">Three journeys</Heading>
               <p className="mt-4 text-lg leading-relaxed text-[#4a5a5e]">
                 Where each child started, the support they had, and what changed.
               </p>
@@ -105,7 +105,7 @@ export default function SuccessStoriesPage() {
           <div className="mx-auto max-w-6xl px-6">
             <div className="mx-auto max-w-2xl text-center">
               <Eyebrow>In their own words</Eyebrow>
-              <Heading className="mt-3 text-5xl md:text-6xl">What families say</Heading>
+              <Heading tone="teal" className="mt-3 text-5xl md:text-6xl">What families say</Heading>
             </div>
             <div className="mt-12 gap-6 md:columns-2 lg:columns-3">
               {stories.map((s) => (
