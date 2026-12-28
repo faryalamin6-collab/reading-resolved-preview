@@ -240,7 +240,7 @@ export default function ContactPage() {
                       rows={5}
                       className="resize-none rounded-2xl border-[#14262b]/15 bg-white text-base"
                     />
-                    <p className="text-sm text-[#4a5a5e]">
+                    <p className="text-base text-[#4a5a5e]">
                       Please keep health details out of this form. We can talk about them privately.
                     </p>
                   </div>
