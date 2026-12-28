@@ -112,7 +112,7 @@ export default function DyslexiaTutoringMississaugaPage() {
                   sizes="(min-width: 1024px) 560px, 100vw"
                   className="w-full rounded-3xl shadow-xl shadow-[#14262b]/10"
                 />
-                <figcaption className="mt-2 text-sm text-[#4a5a5e]">
+                <figcaption className="mt-2 text-base text-[#4a5a5e]">
                   From one of our sessions: matching short words to pictures.
                 </figcaption>
               </figure>
@@ -127,7 +127,7 @@ export default function DyslexiaTutoringMississaugaPage() {
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#00A7B7] text-white">
                     <Check className="h-3 w-3" strokeWidth={3} />
                   </span>
-                  <span className="text-sm font-medium leading-snug sm:text-base">{s}</span>
+                  <span className="text-base font-medium leading-snug">{s}</span>
                 </li>
               ))}
             </ul>
@@ -230,7 +230,7 @@ export default function DyslexiaTutoringMississaugaPage() {
                       <span className="font-[family-name:var(--font-rr-heading)] text-3xl leading-none text-[#00A7B7]">
                         {i + 1}
                       </span>
-                      <span className="text-sm leading-snug sm:text-base">{s}</span>
+                      <span className="text-base leading-snug">{s}</span>
                     </li>
                   ))}
                 </ol>
@@ -244,7 +244,7 @@ export default function DyslexiaTutoringMississaugaPage() {
                   sizes="(min-width: 1024px) 448px, 100vw"
                   className="w-full rounded-3xl shadow-xl shadow-[#14262b]/10"
                 />
-                <figcaption className="mt-2 text-center text-sm text-[#4a5a5e]">
+                <figcaption className="mt-2 text-center text-base text-[#4a5a5e]">
                   Seeing, saying and writing each letter.
                 </figcaption>
               </figure>
